@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>Italia: Corso Completo di Civiltà per la Vseross</title>
+    <!-- Font Awesome 6 (icone) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --it-green: #008C45;
+            --it-white: #ffffff;
+            --it-red: #CD212A;
+            --bg: #f9f9fb;
+            --text: #2c3e50;
+        }
+
+        /* КНОПКА ПЕРЕВОДА (флаг РФ + Италии) */
+        .translate-btn {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: white;
+            padding: 10px 18px;
+            border-radius: 40px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            font-size: 1rem;
+            backdrop-filter: blur(4px);
+            background: rgba(255,255,255,0.95);
+        }
+        .translate-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 28px rgba(0,0,0,0.3);
+            border-color: var(--it-red);
+        }
+        .flag-pair {
+            display: flex;
+            align-items: center;
+            gap: 2px;
+        }
+        .flag-pair span {
+            width: 28px;
+            height: 20px;
+            border-radius: 4px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+        .flag-it {
+            background: linear-gradient(90deg, #008C45 33.33%, #ffffff 33.33%, #ffffff 66.66%, #CD212A 66.66%);
+            border: 1px solid #aaa;
+        }
+        .flag-ru {
+    background: linear-gradient(180deg, #ffffff 33.33%, #0039a6 33.33%, #0039a6 66.66%, #d52b1e 66.66%);
+    border: 1px solid #aaa;
+}
+        .btn-text {
+            margin-left: 6px;
+            color: #2c3e50;
+        }
+        @media (max-width: 600px) {
+            .translate-btn {
+                top: 10px;
+                right: 10px;
+                padding: 6px 12px;
+                font-size: 0.9rem;
+            }
+            .flag-pair span {
+                width: 22px;
+                height: 16px;
+            }
+        }
+
+        /* КЛАССЫ ДЛЯ ПЕРЕВОДА */
+        .lang-it { display: inline; }
+        .lang-ru { display: none; }
+        body.ru .lang-it { display: none; }
+        body.ru .lang-ru { display: inline; }
+        body.ru .lang-block-it { display: none; }
+        body.ru .lang-block-ru { display: block; }
+        .lang-block-it { display: block; }
+        .lang-block-ru { display: none; }
+
+        body {
+            font-family: 'Georgia', serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--bg);
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+            width: 100%;
+            position: relative;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--it-green), #fff, var(--it-red));
+            padding: 20px 15px;
+            text-align: center;
+            border-bottom: 1px solid #ddd;
+            width: 100%;
+        }
+
+        .hero-box {
+            background: rgba(255,255,255,0.95);
+            padding: 20px 15px;
+            border-radius: 2px;
+            display: inline-block;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+            max-width: 100%;
+            width: auto;
+        }
+
+        .hero-box h1 {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+            word-break: break-word;
+        }
+
+        .hero-box p {
+            font-size: clamp(0.9rem, 3vw, 1.2rem);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: -30px auto 30px;
+            background: white;
+            padding: 25px 20px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.05);
+            border-radius: 8px;
+            width: 95%;
+        }
+
+        /* Navigazione mobile-friendly */
+        .nav-container {
+            position: sticky;
+            top: 0;
+            background: white;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+            margin-bottom: 30px;
+            z-index: 1000;
+            width: 100%;
+        }
+
+        .desktop-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .mobile-nav {
+            display: none;
+            text-align: center;
+            width: 100%;
+        }
+
+        .menu-toggle {
+            background: var(--it-green);
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            font-size: 1.2rem;
+            border-radius: 40px;
+            cursor: pointer;
+            width: 90%;
+            max-width: 300px;
+            margin: 0 auto;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            background: white;
+            padding: 20px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            margin: 15px auto 0;
+            width: 90%;
+            max-width: 300px;
+        }
+
+        .mobile-menu a {
+            padding: 15px;
+            background: #f0f3f8;
+            border-radius: 40px;
+            text-decoration: none;
+            color: var(--text);
+            font-weight: bold;
+            font-size: 1.1rem;
+            display: block;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text);
+            font-weight: bold;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 30px;
+        }
+
+        nav a:hover { 
+            color: var(--it-red); 
+            background: #f0f3f8;
+        }
+
+        @media (max-width: 768px) {
+            .desktop-nav {
+                display: none;
+            }
+            .mobile-nav {
+                display: block;
+            }
+        }
+
+        section { display: none; }
+        section.active { display: block; animation: fadeIn 0.4s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        h2 { 
+            font-size: clamp(1.3rem, 4vw, 1.8rem); 
+            color: var(--it-green); 
+            border-bottom: 2px solid #eee; 
+            padding-bottom: 10px; 
+            margin-top: 30px; 
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        
+        h3 { 
+            font-size: clamp(1.1rem, 3.5vw, 1.4rem); 
+            color: var(--it-red); 
+            margin-top: 25px; 
+            border-left: 5px solid var(--it-red);
+            padding-left: 15px;
+        }
+        
+        h4 { font-size: clamp(1rem, 3vw, 1.2rem); margin-top: 20px; }
+        
+        p { 
+            margin-bottom: 20px; 
+            text-align: justify; 
+            word-break: break-word;
+            font-size: clamp(0.95rem, 2.5vw, 1rem);
+        }
+        
+        ul, ol { 
+            margin-bottom: 20px; 
+            padding-left: 25px; 
+            font-size: clamp(0.95rem, 2.5vw, 1rem);
+        }
+        
+        li { margin-bottom: 8px; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 0.9rem;
+            display: block;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        th, td {
+            padding: 10px 8px;
+            border: 1px solid #eee;
+            text-align: left;
+            min-width: 120px;
+        }
+
+        /* Mappa grande e bella */
+        .map-container {
+            margin: 25px 0;
+            background: linear-gradient(145deg, #2b5f8a, #1a3f5a);
+            padding: 10px 15px;
+            border-radius: 30px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border: 2px solid rgba(255,255,255,0.3);
+            width: 100%;
+        }
+        
+        .italy-map-image {
+            width: 100%;
+            max-width: 700px;     
+            height: auto;
+            margin: 0 auto;       
+            border-radius: 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.5);
+            border: 4px solid white;
+            display: block;
+        }
+        
+        .map-caption {
+            margin-top: 15px;
+            font-size: clamp(0.9rem, 3vw, 1.2rem);
+            color: white;
+            background: rgba(0,0,0,0.5);
+            padding: 10px 20px;
+            border-radius: 50px;
+            display: inline-block;
+            width: auto;
+            backdrop-filter: blur(4px);
+        }
+
+        /* Griglia immagini responsive */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        
+        .image-card {
+            background: white;
+            border-radius: 15px;
+            padding: 0 0 12px 0;
+            text-align: center;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            border: 1px solid #e0e0e0;
+            transition: 0.2s;
+            overflow: hidden;
+            width: 100%;
+        }
+        
+        .image-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+        
+        .image-card img {
+            width: 100%;
+            height: 130px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--it-green);
+        }
+        
+        .image-card p {
+            margin: 8px 5px 3px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            text-align: center;
+        }
+        
+        .image-card .caption {
+            font-size: 0.8rem;
+            color: #666;
+            margin: 0 5px 5px;
+        }
+
+        /* Cinema card (regista + film) */
+        .cinema-card {
+            background: #f8fafc;
+            border-radius: 20px;
+            padding: 20px 15px;
+            margin: 20px 0;
+            border-left: 5px solid var(--it-red);
+            width: 100%;
+        }
+        
+        .cinema-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .regista-box, .film-box {
+            flex: 1 1 200px;
+            text-align: center;
+            min-width: 140px;
+        }
+        
+        .regista-box img, .film-box img {
+            width: 100%;
+            max-width: 200px;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Presidente */
+        .portrait-presidente {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            background: #f5f7fa;
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+            align-items: center;
+        }
+        
+        .portrait-presidente img {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            margin: 0 auto;
+        }
+        
+        .portrait-presidente div {
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .inno-box {
+            background: #f0f7ff;
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid var(--it-green);
+            margin: 20px 0;
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+
+        .emblema {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 30px;
+            margin: 20px 0;
+        }
+        
+        .emblema img {
+            max-width: 200px;
+            height: auto;
+            width: 100%;
+            filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
+        }
+
+        /* Regioni list */
+        .regioni-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+            gap: 10px;
+            margin: 20px 0;
+        }
+        
+        .regione-item {
+            background: #f8fafc;
+            padding: 12px 12px;
+            border-radius: 12px;
+            border-left: 5px solid var(--it-red);
+            font-size: 0.95rem;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .regione-item strong {
+            color: var(--it-green);
+            display: inline-block;
+        }
+        
+        .flag-mini {
+            display: inline-block;
+            width: 22px;
+            height: 15px;
+            background: linear-gradient(90deg, #008C45 33%, #ffffff 33%, #ffffff 66%, #CD212A 66%);
+            margin-right: 6px;
+            border-radius: 3px;
+            border: 1px solid #999;
+            vertical-align: middle;
+            flex-shrink: 0;
+        }
+
+        /* Mobile specific */
+        @media (max-width: 480px) {
+            .container { 
+                padding: 15px 12px; 
+                width: 98%;
+            }
+            
+            h2 { 
+                font-size: 1.3rem; 
+                margin-top: 25px;
+            }
+            
+            .image-grid { 
+                grid-template-columns: repeat(2, 1fr); 
+                gap: 10px;
+            }
+            
+            .image-card img { 
+                height: 100px; 
+            }
+            
+            .portrait-presidente { 
+                flex-direction: column; 
+                text-align: center; 
+                padding: 15px;
+            }
+            
+            .portrait-presidente img { 
+                width: 120px; 
+                height: 120px; 
+            }
+            
+            .cinema-flex { 
+                flex-direction: column; 
+                gap: 15px;
+            }
+            
+            .regioni-list { 
+                grid-template-columns: 1fr; 
+            }
+        }
+
+        img {
+            max-width: 100%;
+            height: auto;
+        }
+        
+        .container {
+            overflow-x: hidden;
+        }
+        
+        .note {
+            font-style: italic;
+            color: #666;
+            margin-top: 5px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+<!-- КНОПКА ПЕРЕВОДА (ФЛАГ РФ+ИТАЛИИ) -->
+<div class="translate-btn" id="translateToggle">
+    <div class="flag-pair">
+        <span class="flag-it"></span>
+        <span class="flag-ru"></span>
+    </div>
+    <span class="btn-text" id="langLabel">ITA / РУС</span>
+</div>
+
+<header>
+    <div class="hero-box">
+        <h1><span class="lang-it">L'ITALIA NEL DETTAGLIO</span><span class="lang-ru">ИТАЛИЯ В ДЕТАЛЯХ</span></h1>
+        <p><span class="lang-it">Materiali per le Olimpiadi di lingua italiana (лингвострановедение)</span><span class="lang-ru">Материалы для олимпиад по итальянскому языку (лингвострановедение)</span></p>
+    </div>
+</header>
+
+<div class="nav-container">
+    <!-- Desktop navigation -->
+    <nav class="desktop-nav">
+        <a onclick="showSection('Informazioni generali')"><span class="lang-it">Informazioni generali</span><span class="lang-ru">Общая информация</span></a>
+        <a onclick="showSection('geografia')"><span class="lang-it">Geografia</span><span class="lang-ru">География</span></a>
+        <a onclick="showSection('storia')"><span class="lang-it">Storia</span><span class="lang-ru">История</span></a>
+        <a onclick="showSection('cultura')"><span class="lang-it">Cultura</span><span class="lang-ru">Культура</span></a>
+    </nav>
+
+    <!-- Mobile navigation -->
+    <div class="mobile-nav">
+        <button class="menu-toggle" onclick="toggleMenu()">
+            <i class="fas fa-bars"></i> <span class="lang-it">Menu</span><span class="lang-ru">Меню</span>
+        </button>
+        <div class="mobile-menu" id="mobileMenu">
+            <a onclick="showSection('Informazioni generali'); toggleMenu()"><span class="lang-it">Informazioni generali</span><span class="lang-ru">Общая информация</span></a>
+            <a onclick="showSection('geografia'); toggleMenu()"><span class="lang-it">Geografia</span><span class="lang-ru">География</span></a>
+            <a onclick="showSection('storia'); toggleMenu()"><span class="lang-it">Storia</span><span class="lang-ru">История</span></a>
+            <a onclick="showSection('cultura'); toggleMenu()"><span class="lang-it">Cultura</span><span class="lang-ru">Культура</span></a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <!-- Informazioni generali -->
+    <section id="Informazioni generali" class="active">
+        <h2><i class="fas fa-crown"></i> <span class="lang-it">La Nascita della Repubblica Italiana</span><span class="lang-ru">Рождение Итальянской Республики</span></h2>
+        
+        <h3><span class="lang-it">1) La Bandiera Italiana: Storia e Significato</span><span class="lang-ru">1) Итальянский флаг: история и значение</span></h3>
+        <div class="emblema">
+            <img src="https://upload.wikimedia.org/wikipedia/en/thumb/0/03/Flag_of_Italy.svg/960px-Flag_of_Italy.svg.png" alt="Bandiera della Repubblica Italiana" loading="lazy">
+        </div>
+        <p><span class="lang-it">Il tricolore apparve per la prima volta nel 1797, quando fu adottato come bandiera della Repubblica Cisalpina, lo stato cliente della Francia napoleonica. È stato ispirato dalla bandiera tricolore francese, che simboleggiava gli ideali rivoluzionari di libertà, uguaglianza e fratellanza. I colori italiani - verde, bianco e rosso - erano basati sulle uniformi delle milizie lombarde e milanesi che combattevano al fianco di Napoleone.</span><span class="lang-ru">Триколор впервые появился в 1797 году, когда был принят в качестве флага Цизальпинской республики, зависимого государства наполеоновской Франции. Он был вдохновлён французским триколором, который символизировал революционные идеалы свободы, равенства и братства. Итальянские цвета — зелёный, белый и красный — были основаны на форме ломбардских и миланских ополченцев, сражавшихся на стороне Наполеона.</span></p>
+        
+        <p><span class="lang-it">Nel XIX secolo, la bandiera divenne un simbolo del Movimento Nazionale Italiano Del Risorgimento, che portò all'unità D'Italia. Nel 1861, quando fu proclamato il Regno d'Italia, il tricolore divenne la bandiera nazionale ufficiale con al centro lo stemma della Casa Savoia. Dopo la creazione della Repubblica italiana nel 1946, lo stemma fu rimosso e la bandiera assunse la sua forma attuale.</span><span class="lang-ru">В XIX веке флаг стал символом итальянского национального движения Рисорджименто, которое привело к объединению Италии. В 1861 году, когда было провозглашено Королевство Италия, триколор стал официальным национальным флагом с гербом Савойской династии в центре. После создания Итальянской Республики в 1946 году герб был убран, и флаг принял свой нынешний вид.</span></p>
+        
+        <p><span class="lang-it">Esistono diverse interpretazioni del simbolismo dei colori italiani. L'interpretazione tradizionale afferma che:</span><span class="lang-ru">Существуют различные интерпретации символизма итальянских цветов. Традиционная интерпретация гласит, что:</span></p>
+        <ul>
+            <li><span class="lang-it"><strong>Il verde</strong> simboleggia il paesaggio italiano e la fertilità del paese.</span><span class="lang-ru"><strong>Зеленый</strong> символизирует итальянский пейзаж и плодородие страны.</span></li>
+            <li><span class="lang-it"><strong>Il bianco</strong> simboleggia le Alpi e la neve sulle montagne.</span><span class="lang-ru"><strong>Белый</strong> символизирует Альпы и снег на вершинах гор.</span></li>
+            <li><span class="lang-it"><strong>Il colore rosso</strong> simboleggia il sangue versato durante la lotta per l'indipendenza.</span><span class="lang-ru"><strong>Красный цвет</strong> символизирует кровь, пролитую во время борьбы за независимость.</span></li>
+        </ul>
+        <p><span class="lang-it">È anche interessante confrontarlo con gli ingredienti italiani più popolari: basilico verde, mozzarella bianca e pomodori rossi.</span><span class="lang-ru">Также популярна ассоциация с итальянскими ингредиентами: зеленый базилик, белая моцарелла и красные помидоры.</span></p>
+
+        <h3><span class="lang-it">2) I Simboli della Repubblica Italiana</span><span class="lang-ru">2) Символы Итальянской Республики</span></h3>
+        <div class="emblema">
+            <img src="https://avatars.mds.yandex.net/i?id=a7aec6d478709250c232a448b74920a8_l-8216803-images-thumbs&ref=rim&n=13&w=441&h=500" alt="Emblema della Repubblica Italiana" loading="lazy">
+        </div>
+        <p><span class="lang-it"><strong>La Stella d'Italia:</strong> È il simbolo più antico, una stella bianca a cinque punte che rappresenta l'identità dell'Italia sin dall'antichità.</span><span class="lang-ru"><strong>Звезда Италии:</strong> древнейший символ, белая пятиконечная звезда, олицетворяющая идентичность страны с древних времен.</span></p>
+        <p><span class="lang-it"><strong>Il Ramo di Ulivo:</strong> Posto sulla sinistra dell'emblema, simboleggia la volontà di pace della nazione, sia internamente che nelle relazioni internazionali.</span><span class="lang-ru"><strong>Оливковая ветвь:</strong> расположенная слева от эмблемы, символизирует стремление нации к миру, как внутри страны, так и в международных отношениях.</span></p>
+        <p><span class="lang-it"><strong>Il Ramo di Quercia:</strong> Posto sulla destra, rappresenta la forza e la dignità del popolo italiano.</span><span class="lang-ru"><strong>Дубовая ветвь:</strong> расположенная справа, представляет силу и достоинство итальянского народа.</span></p>
+        <p><span class="lang-it"><strong>La Ruota Dentata:</strong> Situata al centro, è il simbolo del lavoro e richiama il primo articolo della Costituzione: "L'Italia è una Repubblica democratica, fondata sul lavoro".</span><span class="lang-ru"><strong>Зубчатое колесо:</strong> находится в центре, является символом труда и является отсылкой к первой статье Конституции: "Италия — демократическая республика, основанная на труде".</span></p>
+
+        <h3><span class="lang-it">3) La Nascita della Repubblica (2 giugno 1946)</span><span class="lang-ru">3) Рождение Республики (2 июня 1946 года)</span></h3>
+        <div class="image-grid">
+            <div class="image-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8c/Referendum-2-giugno_scheda_elettorale.jpg/500px-Referendum-2-giugno_scheda_elettorale.jpg" alt="Referendum 1946" loading="lazy"><p><span class="lang-it">Referendum 1946</span><span class="lang-ru">Референдум 1946</span></p><div class="caption"><span class="lang-it">Suffragio universale</span><span class="lang-ru">Всеобщее избирательное право</span></div></div>
+            <div class="image-card"><img src="https://upload.wikimedia.org/wikipedia/commons/c/c4/1946_elezioni_per_la_Costituente_-_propaganda_elettorale.jpg" loading="lazy"><p><span class="lang-it">Manifesti</span><span class="lang-ru">Плакаты</span></p><div class="caption"></div></div>
+        </div>
+        <p><span class="lang-it">La Repubblica è nata ufficialmente a seguito del Referendum istituzionale del 2 giugno 1946, quando il popolo italiano (per la prima volta a suffragio universale, includendo le donne) fu chiamato a scegliere tra Monarchia e Repubblica.</span><span class="lang-ru">Республика официально родилась в результате  референдума 2 июня 1946 года, когда итальянский народ (впервые на основе всеобщего избирательного права, включая женщин) был призван выбирать между монархией и республикой.</span></p>
+        <ul>
+            <li><span class="lang-it"><strong>Risultati:</strong> La Repubblica ottenne circa 12,7 milioni di voti contro i 10,7 milioni della Monarchia.</span><span class="lang-ru"><strong>Результаты:</strong> республика получила около 12,7 миллионов голосов против 10,7 миллионов за монархию.</span></li>
+            <li><span class="lang-it"><strong>L'Assemblea Costituente:</strong> Insieme al referendum, i cittadini votarono per eleggere i membri dell'Assemblea Costituente, incaricata di scrivere la nuova legge fondamentale dello Stato. I tre partiti principali erano la Democrazia Cristiana, il Partito Socialista e il Partito Comunista.</span><span class="lang-ru"><strong>Учредительное собрание:</strong> вместе с референдумом граждане голосовали за избрание членов Учредительного собрания, которому было поручено написать новый основной закон государства. </span></li>
+        </ul>
+
+        <h3><span class="lang-it">4) La Costituzione Italiana</span><span class="lang-ru">4) Итальянская Конституция</span></h3>
+        <div style="max-width:300px; margin:0 auto 20px;">
+            <div class="image-card"><img src="https://avatars.mds.yandex.net/i?id=f26c0175986d0fd42f9c5ecb7d5621dd_l-5185864-images-thumbs&n=13" alt="Costituzione Italiana" loading="lazy"><p><span class="lang-it">Costituzione 1948</span><span class="lang-ru">Конституция 1948</span></p></div>
+        </div>
+        <p><span class="lang-it">Approvata il 22 dicembre 1947, entrò in vigore il 1° gennaio 1948. Si basa su tre principi o pilastri fondamentali che definiscono lo spirito democratico del Paese:</span><span class="lang-ru">Утверждена 22 декабря 1947 года, вступила в силу 1 января 1948 года. Она основана на трех основных принципах или столпах, определяющих демократический дух страны:</span></p>
+        <ul>
+            <li><span class="lang-it"><strong>Democrazia:</strong> Il potere appartiene al popolo, che lo esercita nelle forme e nei limiti previsti dalla legge.</span><span class="lang-ru"><strong>Демократия:</strong> власть принадлежит народу, который осуществляет ее в формах и пределах, предусмотренных законом.</span></li>
+            <li><span class="lang-it"><strong>Libertà e Diritti Umani:</strong> La Costituzione garantisce l'inviolabilità dei diritti dell'uomo e l'uguaglianza dei cittadini davanti alla legge (senza distinzioni di sesso, razza, lingua o religione).</span><span class="lang-ru"><strong>Свобода и права человека:</strong> Конституция гарантирует неприкосновенность прав человека и равенство граждан перед законом (без различия пола, расы, языка или религии).</span></li>
+            <li><span class="lang-it"><strong>Solidarietà e Giustizia Sociale:</strong> Lo Stato si impegna a rimuovere gli ostacoli economici e sociali che limitano la libertà e l'uguaglianza, garantendo diritti come il lavoro, la salute e l'istruzione.</span><span class="lang-ru"><strong>Солидарность и социальная справедливость:</strong> государство обязуется устранять экономические и социальные препятствия, ограничивающие свободу и равенство.</span></li>
+        </ul>
+
+        <h3><span class="lang-it">5) L'Ordinamento Politico (Poteri dello Stato)</span><span class="lang-ru">5) Политическое устройство (Ветви власти)</span></h3>
+        <div class="image-grid">
+            <div class="image-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/3/3c/Palazzo_Montecitorio_2019_03.jpg/1200px-Palazzo_Montecitorio_2019_03.jpg" loading="lazy"><p><span class="lang-it">Camera dei deputati</span><span class="lang-ru">Палата депутатов</span></p><div class="caption"><span class="lang-it">Palazzo Montecitorio</span><span class="lang-ru">Палаццо Монтечиторио</span></div></div>
+            <div class="image-card"><img src="https://www.romasegreta.it/krlcrt/wp-content/uploads/2025/12/palazzo-madama.jpg" loading="lazy"><p><span class="lang-it">Senato</span><span class="lang-ru">Сенат</span></p><div class="caption"><span class="lang-it">Palazzo Madama</span><span class="lang-ru">Палаццо Мадама</span></div></div>
+            <div class="image-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c0/Palazzo_Chigi_-_esterno.jpg/960px-Palazzo_Chigi_-_esterno.jpg?_=20231225095837" alt="Palazzo Chigi" loading="lazy"><p><span class="lang-it">Governo</span><span class="lang-ru">Правительство</span></p><div class="caption"><span class="lang-it">Palazzo Chigi</span><span class="lang-ru">Палаццо Киджи</span></div></div>
+        </div>
+        <p><span class="lang-it">L'ordinamento italiano prevede la separazione dei poteri per garantire l'equilibrio democratico:</span><span class="lang-ru">Итальянское устройство предусматривает разделение властей для обеспечения демократического равновесия:</span></p>
+        <ul>
+            <li><span class="lang-it"><strong>Potere Legislativo (Parlamento):</strong> È l'organo che discute e approva le leggi. È composto da due camere: la Camera dei deputati (Sede: Palazzo Montecitorio) e il Senato della Repubblica (Sede: Palazzo Madama).</span><span class="lang-ru"><strong>Законодательная власть (Парламент):</strong> это орган, который обсуждает и утверждает законы. Состоит из двух палат: Палаты депутатов (Резиденция: Палаццо Монтечиторио) и Сената Республики (Резиденция: Палаццо Мадама).</span></li>
+            <li><span class="lang-it"><strong>Potere Esecutivo (Governo):</strong> Ha il compito di applicare le leggi e gestire l'amministrazione dello Stato. È composto dal Presidente del Consiglio dei ministri e dai Ministri. La sede ufficiale è Palazzo Chigi.</span><span class="lang-ru"><strong>Исполнительная власть (Правительство):</strong> следит за исполнением законов и заведует администрацией государства. Состоит из Председателя Совета министров и министров. Официальная резиденция — Палаццо Киджи.</span></li>
+            <li><span class="lang-it"><strong>Potere Giudiziario (Magistratura):</strong> Assicura il rispetto delle leggi e punisce chi le viola. È un potere autonomo e indipendente. Il Consiglio Superiore della Magistratura (CSM), che risiede nel Palazzo della Giustizia, ne è l'organo di governo.</span><span class="lang-ru"><strong>Судебная власть (Магистратура):</strong> обеспечивает соблюдение законов и наказывает нарушителей. Это автономная и независимая власть. Высший совет магистратуры, находящийся в Палаццо ди Джустиция, является ее руководящим органом.</span></li>
+        </ul>
+
+        <h3><span class="lang-it">6) Il Presidente della Repubblica</span><span class="lang-ru">6) Президент Республики</span></h3>
+        <div class="portrait-presidente">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a3/Sergio_Mattarella_Presidente_della_Repubblica_Italiana.jpg/640px-Sergio_Mattarella_Presidente_della_Repubblica_Italiana.jpg" alt="Sergio Mattarella" loading="lazy">
+            <div>
+                <p><span class="lang-it"><strong>Attuale Presidente:</strong> Sergio Mattarella.</span><span class="lang-ru"><strong>Действующий президент:</strong> Серджио Маттарелла.</span></p>
+                <p><span class="lang-it"><strong>Sede:</strong> Palazzo del Quirinale.</span><span class="lang-ru"><strong>Резиденция:</strong> Квиринальский дворец.</span></p>
+                <p><span class="lang-it"><strong>Elezione e Mandato:</strong> Viene eletto dal Parlamento in seduta comune e dura in carica 7 anni.</span><span class="lang-ru"><strong>Избрание и срок полномочий:</strong> избирается Парламентом на совместном заседании и находится в должности 7 лет.</span></p>
+                <p><span class="lang-it"><strong>Requisiti:</strong> Deve avere almeno 50 anni, la cittadinanza italiana e godere dei diritti civili e politici.</span><span class="lang-ru"><strong>Требования:</strong> должен быть не моложе 50 лет, иметь итальянское гражданство, соблюдать гражданские и политические права.</span></p>
+                <p><span class="lang-it"><strong>Funzioni principali:</strong> Nomina il Presidente del Consiglio, può sciogliere le camere del Parlamento e presiede il Consiglio Superiore della Magistratura. È il garante della Costituzione.</span><span class="lang-ru"><strong>Основные функции:</strong> назначает Председателя Совета министров, может распускать палаты Парламента и председательствует в Высшем совете магистратуры.</span></p>
+            </div>
+        </div>
+        
+        <h3><span class="lang-it">7) Il Presidente del Consiglio</span><span class="lang-ru">7) Председатель Совета министров</span></h3>
+        <div class="portrait-presidente">
+            <div class="image-card">
+                <img src="https://avatars.mds.yandex.net/i?id=8dbd6bb92ac46120ebb1305a3c2c1d39_l-7459442-images-thumbs&n=13" alt="Giorgia Meloni" loading="lazy">
+                <p><span class="lang-it">Giorgia Meloni</span><span class="lang-ru">Джорджа Мелони</span></p>
+                <div class="caption"><span class="lang-it">Attuale Presidente del Consiglio (dal 2022)</span><span class="lang-ru">Действующий премьер-министр (с 2022)</span></div>
+            </div>
+            <div class="image-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c2/Camillo_Benso_Cavour_di_Ciseri.jpg/960px-Camillo_Benso_Cavour_di_Ciseri.jpg" alt="Camillo Benso, Conte di Cavour" loading="lazy">
+               <p><span class="lang-it">Camillo Benso, Conte di Cavour</span><span class="lang-ru">Камилло Бензо, граф Кавур</span></p>
+                <div class="caption"><span class="lang-it">Primo Presidente del Consiglio (1861)</span><span class="lang-ru">Первый премьер-министр (1861)</span></div>
+            </div>
+        </div>
+        <p><span class="lang-it">Nota storica: il 18 febbraio 1861 a Torino si aprì il primo parlamento italiano.</span><span class="lang-ru">Историческая заметка: 18 февраля 1861 года в Турине открылся первый итальянский парламент.</span></p>
+        
+        <h3><span class="lang-it">8) L'Inno d'Italia - "Il Canto degli Italiani"</span><span class="lang-ru">8) Гимн Италии - "Песнь итальянцев"</span></h3>
+        <div class="inno-box">
+            <div class="lang-block-it">
+                <p><strong>Fratelli d'Italia,<br>l'Italia s'è desta,<br>dell'elmo di Scipio<br>s'è cinta la testa.<br>Dov'è la Vittoria?<br>Le porga la chioma,<br>ché schiava di Roma<br>Iddio la creò.</strong></p>
+                
+                <p><strong>Stringiamci a coorte,<br>siam pronti alla morte,<br>siam pronti alla morte,<br>l'Italia chiamò!<br>Stringiamci a coorte,<br>siam pronti alla morte,<br>siam pronti alla morte,<br>l'Italia chiamò! Sì!</strong></p>
+                
+                <p><strong>Noi fummo da secoli<br>calpesti, derisi,<br>perché non siam popolo,<br>perché siam divisi.<br>Raccolgaci un'unica<br>bandiera, una speme:<br>di fonderci insieme<br>già l'ora suonò.</strong></p>
+                
+                <p><strong>Stringiamci a coorte,<br>siam pronti alla morte,<br>siam pronti alla morte,<br>l'Italia chiamò!<br>Stringiamci a coorte,<br>siam pronti alla morte,<br>siam pronti alla morte,<br>l'Italia chiamò! Sì!</strong></p>
+                
+                <p><strong>Uniamoci, amiamoci,<br>l'unione e l'amore<br>rivelano ai popoli<br>le vie del Signore.<br>Giuriamo far libero<br>il suolo natio:<br>uniti, per Dio,<br>chi vincer ci può?</strong></p>
+                
+                <p><strong>Stringiamci a coorte,<br>siam pronti alla morte,<br>siam pronti alla morte,<br>l'Italia chiamò!<br>Stringiamci a coorte,<br>siam pronti alla morte,<br>siam pronti alla morte,<br>l'Italia chiamò! Sì!</strong></p>
+                
+                <p><strong>Dall'Alpi a Sicilia<br>dovunque è Legnano,<br>ogn'uom di Ferruccio<br>ha il core, ha la mano,<br>i bimbi d'Italia<br>si chiaman Balilla,<br>il suon d'ogni squilla<br>i Vespri suonò.</strong></p>
+                
+                <p><strong>Stringiamci a coorte,<br>siam pronti alla morte,<br>siam pronti alla morte,<br>l'Italia chiamò!<br>Stringiamci a coorte,<br>siam pronti alla morte,<br>siam pronti alla morte,<br>l'Italia chiamò! Sì!</strong></p>
+                
+                <p><strong>Son giunchi che piegano<br>le spade vendute:<br>già l'Aquila d'Austria<br>le penne ha perdute.<br>Il sangue d'Italia,<br>il sangue Polacco,<br>bevé col cosacco,<br>ma il cor le bruciò.</strong></p>
+                
+                <p><strong>Stringiamci a coorte,<br>siam pronti alla morte,<br>siam pronti alla morte,<br>l'Italia chiamò!<br>Stringiamci a coorte,<br>siam pronti alla morte,<br>siam pronti alla morte,<br>l'Italia chiamò! Sì!</strong></p>
+                
+                <p><em>(testo di Goffredo Mameli, musica di Michele Novaro)</em></p>
+            </div>
+            
+            <div class="lang-block-ru">
+                <p><strong>Братья Италии,<br>Италия пробудилась,<br>Шлемом Сципиона*<br>Увенчала голову .<br>Где же Победа*?<br>Преклонись перед ней,<br>Ибо рабой Рима<br>Господь её создал.</strong></p>
+                
+                <p><strong>Сомкнёмся в строй,<br>Мы к смерти готовы,<br>Мы к смерти готовы,<br>Италия позвала!<br>Встанем в единый строй,<br>Мы к смерти готовы,<br>Мы к смерти готовы,<br>Италия зовёт! Да!</strong></p>
+                
+                <p><strong>Веками мы были<br>Растоптаны, осмеяны,<br>За то, что мы не единый народ,<br>За то, что мы разделены*.<br>Пусть же объединит нас<br>Единый флаг, одна надежда:<br>Объединимя,<br>Пора.</strong></p>
+                
+                <p><strong>Сомкнёмся в строй,<br>Мы к смерти готовы,<br>Мы к смерти готовы,<br>Италия зовёт!<br>Встанем в единый строй,<br>Мы к смерти готовы,<br>Мы к смерти готовы,<br>Италия зовёт! Да!</strong></p>
+                
+                <p><strong>Объединимся, возлюбим друг друга,<br>Союз и любовь<br>Открывают народу<br>Путь Господа Бога.<br>Поклянёмся освободить<br>Землю родную:<br>Когда нас сплотит Бог,<br>Кто нас победит?</strong></p>
+                
+                  <p><strong>Сомкнёмся в строй,<br>Мы к смерти готовы,<br>Мы к смерти готовы,<br>Италия зовёт!<br>Встанем в единый строй,<br>Мы к смерти готовы,<br>Мы к смерти готовы,<br>Италия зовёт! Да!</strong></p>
+                
+                <p><strong>От Альп до Сицилии<br>Повсюду Леньяно*,<br>Каждый человек Ферруччо*<br> - достойный человек,<br>Детей Италии<br>Зовут Пулями*,<br>Звук каждого колокола<br>Возвещает о Сицилийской вечерне*.</strong></p>
+                
+                  <p><strong>Сомкнёмся в строй,<br>Мы к смерти готовы,<br>Мы к смерти готовы,<br>Италия зовёт!<br>Встанем в единый строй,<br>Мы к смерти готовы,<br>Мы к смерти готовы,<br>Италия зовёт! Да!</strong></p>
+                
+                <p><strong>Они будто тростник<br>Гнущий мечи:<br>Уже  австрийский орёл*<br>Лишился перьев.<br>Кровь Италии,<br>Кровь поляков<br>Была выпита с казацкой*,<br>Но обожгла сердце.</strong></p>
+                
+                 <p><strong>Сомкнёмся в строй,<br>Мы к смерти готовы,<br>Мы к смерти готовы,<br>Италия зовёт!<br>Встанем в единый строй,<br>Мы к смерти готовы,<br>Мы к смерти готовы,<br>Италия зовёт! Да!</strong></p>
+            *Сципион (Scipio) - речь идет о Публии Корнелии Сципионе Африканском, знаменитом полководце Древнего Рима. Он разгромил Ганнибала в битве при Заме (202 г. до н.э.), положив конец Второй Пунической войне. Шлем Сципиона символизирует доблесть, военную мощь и славные победы предков, к которым Мамели призывает вернуться, чтобы изгнать современных захватчиков.</strong></p>
+*Победа (Vittoria) - в древнеримской мифологии Виктория — богиня победы. Её изображали крылатой девушкой. Обычай предписывал рабыням коротко стричь волосы в знак их положения. Призыв «преклонить голову» и дать остричь волосы означает, что сама богиня Победы должна стать рабыней нового великого Рима, то есть служить итальянскому народу.</strong></p>
+*Разделены (divisi) - это прямая отсылка к политической реальности Италии до Рисорджименто (движения за объединение), когда Апеннинский полуостров был раздроблен на множество королевств, герцогств и областей, находившихся под иноземным (в основном австрийским) влиянием.</strong></p>
+*Леньяно (Legnano) - отсылка к битве при Леньяно (1176 год), в которой войска Ломбардской лиги (союза североитальянских городов) разгромили армию германского императора Фридриха Барбароссы. Это символ победы объединённых итальянских сил над чужеземным захватчиком.</strong></p>
+
+*Ферруччо (Ferruccio) - Франческо Ферруччо — флорентийский военачальник и герой эпизода войн между Флорентийской республикой и войсками императора Карла V. Во время осады Флоренции (1529-1530) он пытался деблокировать город и героически погиб в битве при Гavinане, получив множество ран. Он символ мужества и самопожертвования.</strong></p>
+
+*Пуля (Balilla) - прозвище генуэзского мальчика Джованни Баттиста Перассо, который, согласно преданию, в 1746 году бросил камень в австрийского офицера, что стало сигналом к народному восстанию и изгнанию австрийских войск из Генуи. Это символ народного сопротивления и юношеской отваги.</strong></p>
+
+*Сицилийская вечерня (Vespri siciliani) - восстание, вспыхнувшее в Палермо на Пасху 1282 года. Сигналом к нему послужил колокольный звон к вечерне (отсюда и название), после которого сицилийцы напали на французских оккупантов (Анжуйцев) и перебили их. Это символ всеобщего народного гнева против тирании. </strong></p>
+*Австрийский орёл (l'Aquila d'Austria) - герб Австрийской империи, которая была главным врагом итальянского объединения, контролируя значительную часть северной Италии (Ломбардо-Венецианское королевство). Потеря перьев символизирует грядущее поражение и потерю власти.</strong></p>
+*Кровь поляков, казацкая - сложный для восприятия образ, отражающий революционную ситуацию в Европе 1840-х годов. Мамели проводит параллель между борьбой итальянцев и поляков за свою свободу (в то время Польша была разделена между Россией, Пруссией и Австрией и также боролась за независимость). «Казацкая кровь» символизирует царскую Россию, которая подавляла польские восстания. Смысл в том, что угнетатели (Австрия и её союзники) пили кровь угнетённых народов (итальянцев и поляков), но эта кровь оказалась им не по нутру — она обожгла им сердце, предвещая возмездие. 
+                <p><em>(слова Гоффредо Мамели, музыка Микеле Новаро)</em></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== GEOGRAFIA ========== -->
+    <section id="geografia">
+        <h2><i class="fas fa-map"></i> <span class="lang-it">Geografia d'Italia</span><span class="lang-ru">География Италии</span></h2>
+
+        <!-- MAPPA GRANDE -->
+        <div class="map-container">
+            <img src="https://cdn.thinglink.me/api/image/965637899871584259/1024/10/scaletowidth/0/0/1/1/false/true?wait=true" class="italy-map-image" alt="Carta politica dell'Italia" loading="lazy">
+            <div class="map-caption"><i class="fas fa-map-pin"></i> <span class="lang-it">20 regioni e i loro capoluoghi</span><span class="lang-ru">20 регионов и их административные центры</span></div>
+        </div>
+
+        <h3><span class="lang-it">Elenco completo delle 20 regioni italiane con i rispettivi capoluoghi</span><span class="lang-ru">Полный список 20 итальянских регионов и их столиц</span></h3>
+       <h4><span class="lang-it">Italia Settentrionale (Nord)</span><span class="lang-ru">Северная Италия</span></h4>
+<div class="regioni-list">
+    <div class="regione-item"><span class="flag-mini"></span> <strong><span class="lang-it">Valle d'Aosta</span><span class="lang-ru">Валле-д'Аоста</span></strong> — <span class="lang-it">Aosta</span><span class="lang-ru">Аоста</span></div>
+    <div class="regione-item"><span class="flag-mini"></span> <strong><span class="lang-it">Piemonte</span><span class="lang-ru">Пьемонт</span></strong> — <span class="lang-it">Torino</span><span class="lang-ru">Турин</span></div>
+    <div class="regione-item"><span class="flag-mini"></span> <strong><span class="lang-it">Liguria</span><span class="lang-ru">Лигурия</span></strong> — <span class="lang-it">Genova</span><span class="lang-ru">Генуя</span></div>
+    <div class="regione-item"><span class="flag-mini"></span> <strong><span class="lang-it">Lombardia</span><span class="lang-ru">Ломбардия</span></strong> — <span class="lang-it">Milano</span><span class="lang-ru">Милан</span></div>
+    <div class="regione-item"><span class="flag-mini"></span> <strong><span class="lang-it">Trentino-Alto Adige</span><span class="lang-ru">Трентино-Альто-Адидже</span></strong> — <span class="lang-it">Trento</span><span class="lang-ru">Тренто</span></div>
+    <div class="regione-item"><span class="flag-mini"></span> <strong><span class="lang-it">Veneto</span><span class="lang-ru">Венето</span></strong> — <span class="lang-it">Venezia</span><span class="lang-ru">Венеция</span></div>
+    <div class="regione-item"><span class="flag-mini"></span> <strong><span class="lang-it">Friuli-Venezia Giulia</span><span class="lang-ru">Фриули-Венеция-Джулия</span></strong> — <span class="lang-it">Trieste</span><span class="lang-ru">Триест</span></div>
+    <div class="regione-item"><span class="flag-mini"></span> <strong><span class="lang-it">Emilia-Romagna</span><span class="lang-ru">Эмилия-Романья</span></strong> — <span class="lang-it">Bologna</span><span class="lang-ru">Болонья</span></div>
+</div>
+
+<h4><span class="lang-it">Italia Centrale (Centro)</span><span class="lang-ru">Центральная Италия</span></h4>
+<div class="regioni-list">
+    <div class="regione-item"><span class="flag-mini"></span> <strong><span class="lang-it">Toscana</span><span class="lang-ru">Тоскана</span></strong> — <span class="lang-it">Firenze</span><span class="lang-ru">Флоренция</span></div>
+    <div class="regione-item"><span class="flag-mini"></span> <strong><span class="lang-it">Umbria</span><span class="lang-ru">Умбрия</span></strong> — <span class="lang-it">Perugia</span><span class="lang-ru">Перуджа</span></div>
+    <div class="regione-item"><span class="flag-mini"></span> <strong><span class="lang-it">Marche</span><span class="lang-ru">Марке</span></strong> — <span class="lang-it">Ancona</span><span class="lang-ru">Анкона</span></div>
+    <div class="regione-item"><span class="flag-mini"></span> <strong><span class="lang-it">Lazio</span><span class="lang-ru">Лацио</span></strong> — <span class="lang-it">Roma</span><span class="lang-ru">Рим</span> (<span class="lang-it">Capitale d'Italia</span><span class="lang-ru">Столица Италии</span>)</div>
+</div>
+
+<h4><span class="lang-it">Italia Meridionale (Sud)</span><span class="lang-ru">Южная Италия</span></h4>
+<div class="regioni-list">
+    <div class="regione-item"><span class="flag-mini"></span> <strong><span class="lang-it">Abruzzo</span><span class="lang-ru">Абруццо</span></strong> — <span class="lang-it">L'Aquila</span><span class="lang-ru">Л'Акуила</span></div>
+    <div class="regione-item"><span class="flag-mini"></span> <strong><span class="lang-it">Molise</span><span class="lang-ru">Молизе</span></strong> — <span class="lang-it">Campobasso</span><span class="lang-ru">Кампобассо</span></div>
+    <div class="regione-item"><span class="flag-mini"></span> <strong><span class="lang-it">Campania</span><span class="lang-ru">Кампания</span></strong> — <span class="lang-it">Napoli</span><span class="lang-ru">Неаполь</span></div>
+    <div class="regione-item"><span class="flag-mini"></span> <strong><span class="lang-it">Puglia</span><span class="lang-ru">Апулия</span></strong> — <span class="lang-it">Bari</span><span class="lang-ru">Бари</span></div>
+    <div class="regione-item"><span class="flag-mini"></span> <strong><span class="lang-it">Basilicata</span><span class="lang-ru">Базиликата</span></strong> — <span class="lang-it">Potenza</span><span class="lang-ru">Потенца</span></div>
+    <div class="regione-item"><span class="flag-mini"></span> <strong><span class="lang-it">Calabria</span><span class="lang-ru">Калабрия</span></strong> — <span class="lang-it">Catanzaro</span><span class="lang-ru">Катандзаро</span></div>
+</div>
+
+<h3><span class="lang-it">Isole</span><span class="lang-ru">Острова</span></h3>
+<div class="regioni-list">
+    <div class="regione-item"><span class="flag-mini"></span> <strong><span class="lang-it">Sicilia</span><span class="lang-ru">Сицилия</span></strong> — <span class="lang-it">Palermo</span><span class="lang-ru">Палермо</span></div>
+    <div class="regione-item"><span class="flag-mini"></span> <strong><span class="lang-it">Sardegna</span><span class="lang-ru">Сардиния</span></strong> — <span class="lang-it">Cagliari</span><span class="lang-ru">Кальяри</span></div>
+</div>
+
+        <h3><span class="lang-it">Le vette più alte d'Italia (Alpi)</span><span class="lang-ru">Самые высокие вершины Италии (Альпы)</span></h3>
+       <div class="image-grid">
+    <div class="image-card">
+        <img src="https://avatars.mds.yandex.net/i?id=00544b964f987fcbfbad6b1fddb2c5a0f11a6063-4156995-images-thumbs&n=13" alt="Monte Bianco" loading="lazy">
+        <p><span class="lang-it">Monte Bianco</span><span class="lang-ru">Монблан</span></p>
+        <div class="caption">4810 m</div>
+    </div>
+    <div class="image-card">
+        <img src="https://www.alpine-guides.com/wp-content/uploads/monte-rosa-header-2.jpg" alt="Monte Rosa" loading="lazy">
+        <p><span class="lang-it">Monte Rosa</span><span class="lang-ru">Монте-Роза</span></p>
+        <div class="caption">4634 m</div>
+    </div>
+</div>
+<ul>
+            <li><span class="lang-it"><strong>Monte Bianco (4810 m):</strong> Situato in Valle d'Aosta (Alpi Occidentali). È la vetta più alta d'Europa e appartiene sia all'Italia che alla Francia.</span><span class="lang-ru"><strong>Монблан (4810 м):</strong> Находится в Валле-д'Аоста (Западные Альпы). Это самая высокая вершина Европы, принадлежит как Италии, так и Франции.</span></li>
+            <li><span class="lang-it"><strong>Monte Rosa (4634 m):</strong> Situato tra Valle d'Aosta e Piemonte. È la seconda vetta più alta in Italia e si trova al confine con la Svizzera.</span><span class="lang-ru"><strong>Монте-Роза (4634 м):</strong> Находится между Валле-д'Аоста и Пьемонтом. Это вторая по высоте вершина Италии, расположена на границе со Швейцарией.</span></li>
+            <li><span class="lang-it"><strong>Monte Cervino (4478 m):</strong> Situato in Valle d'Aosta. È la terza vetta più alta in Italia (confine Italia/Svizzera).</span><span class="lang-ru"><strong>Маттерхорн (4478 м):</strong> Находится в Валле-д'Аоста. Это третья по высоте вершина Италии (граница Италии и Швейцарии).</span></li>
+            <li><span class="lang-it"><strong>Gran Paradiso (4061 m):</strong> Situato tra Valle d'Aosta e Piemonte. È l'unico "4000" interamente in territorio italiano.</span><span class="lang-ru"><strong>Гран-Парадизо (4061 м):</strong> Находится между Валле-д'Аоста и Пьемонтом. Это единственная вершина выше 4000 метров, полностью находящаяся на итальянской территории.</span></li>
+            <li><span class="lang-it"><strong>Monviso (3841 m):</strong> Situato in Piemonte. È noto perché ai suoi piedi nasce il fiume Po.</span><span class="lang-ru"><strong>Монвизо (3841 м):</strong> Находится в Пьемонте. Известен тем, что у его подножия берет начало река По.</span></li>
+            <li><span class="lang-it"><strong>Pizzo Bernina (4049 m):</strong> Situato in Lombardia. È la vetta più alta delle Alpi Retiche (confine Italia/Svizzera).</span><span class="lang-ru"><strong>Пиццо-Бернина (4049 м):</strong> Находится в Ломбардии. Это самая высокая вершина Ретийских Альп (граница Италии и Швейцарии).</span></li>
+            <li><span class="lang-it"><strong>Ortles (3905 m):</strong> Situato in Trentino-Alto Adige (Alpi Orientali).</span><span class="lang-ru"><strong>Ортлер (3905 м):</strong> Находится в Трентино-Альто-Адидже (Восточные Альпы).</span></li>
+            <li><span class="lang-it"><strong>Marmolada (3343 m):</strong> Situato in Trentino (Alpi Orientali). È il punto più alto delle Dolomiti.</span><span class="lang-ru"><strong>Мармолада (3343 м):</strong> Находится в Трентино (Восточные Альпы). Это самая высокая точка Доломитовых Альп.</span></li>
+        </ul>
+
+        <h3><span class="lang-it">Vette principali degli Appennini e altre formazioni</span><span class="lang-ru">Основные вершины Апеннин и другие образования</span></h3>
+        <ul>
+            <li><span class="lang-it"><strong>Corno Grande (2912 m):</strong> Situato in Abruzzo (Massiccio del Gran Sasso d'Italia). È la vetta più alta degli Appennini.</span><span class="lang-ru"><strong>Корно-Гранде (2912 м):</strong> Находится в Абруццо (массив Гран-Сассо-д'Италия). Это самая высокая вершина Апеннин.</span></li>
+            <li><span class="lang-it"><strong>Monte Cimone (2165 m):</strong> Situato in Emilia-Romagna. È la vetta più alta dell'Appennino Settentrionale.</span><span class="lang-ru"><strong>Монте-Чимоне (2165 м):</strong> Находится в Эмилии-Романье. Это самая высокая вершина Северных Апеннин.</span></li>
+            <li><span class="lang-it"><strong>Monte Titano (739 m):</strong> Situato nella Repubblica di San Marino.</span><span class="lang-ru"><strong>Монте-Титано (739 м):</strong> Находится в Республике Сан-Марино.</span></li>
+        </ul>
+
+        <h3><span class="lang-it">Vulcani (Vette vulcaniche)</span><span class="lang-ru">Вулканы</span></h3>
+        <div class="image-grid">
+    <div class="image-card">
+        <img src="https://avatars.mds.yandex.net/get-vertis-journal/4220003/shutterstock_1919491199.jpg_1725795837815/1600x1600" alt="Etna" loading="lazy">
+        <p><span class="lang-it">Etna</span><span class="lang-ru">Этна</span></p>
+        <div class="caption"><span class="lang-it">3357 m, attivo</span><span class="lang-ru">3357 м, активный</span></div>
+    </div>
+    <div class="image-card">
+        <img src="https://ic.pics.livejournal.com/linney28/85127272/161393/161393_original.jpg" alt="Vesuvio" loading="lazy">
+        <p><span class="lang-it">Vesuvio</span><span class="lang-ru">Везувий</span></p>
+        <div class="caption"><span class="lang-it">1281 m, quiescente</span><span class="lang-ru">1281 м, спящий</span></div>
+    </div>
+</div>
+<ul>
+            <li><span class="lang-it"><strong>Etna (3357 m):</strong> Situato in Sicilia (tra Catania e Messina). È il vulcano più alto d'Europa ed è attivo.</span><span class="lang-ru"><strong>Этна (3357 м):</strong> Находится на Сицилии (между Катанией и Мессиной). Это самый высокий вулкан Европы, действующий.</span></li>
+            <li><span class="lang-it"><strong>Vesuvio (1281 m):</strong> Situato in Campania (vicino a Napoli). È un vulcano quiescente (a riposo), famoso per l'eruzione del 79 d.C.</span><span class="lang-ru"><strong>Везувий (1281 м):</strong> Находится в Кампании (около Неаполя). Это спящий вулкан, знаменитый извержением 79 года н.э.</span></li>
+            <li><span class="lang-it"><strong>Stromboli:</strong> Situato nelle Isole Eolie (Sicilia). È un vulcano attivo.</span><span class="lang-ru"><strong>Стромболи:</strong> Находится на Липарских островах (Сицилия). Это действующий вулкан.</span></li>
+            <li><span class="lang-it"><strong>Vulcano:</strong> Situato nelle Isole Eolie. È anch'esso un vulcano attivo.</span><span class="lang-ru"><strong>Вулькано:</strong> Находится на Липарских островах. Это также действующий вулкан.</span></li>
+        </ul>
+
+        <h3><span class="lang-it">I fiumi principali e il loro percorso</span><span class="lang-ru">Основные реки и их течение</span></h3>
+        <ul>
+            <li><span class="lang-it"><strong>Il Po (652 km) — Il fiume più lungo d'Italia:</strong> Percorso: Nasce in Piemonte e attraversa la Pianura Padana da ovest a est. Città principali: Passa per Torino e Piacenza. Regioni: Piemonte, Lombardia, Emilia-Romagna e Veneto. Foce: Sfocia nel Mar Adriatico (nel Golfo di Venezia) con un ampio delta.</span><span class="lang-ru"><strong>По (652 км) — самая длинная река Италии:</strong> Течение: Берет начало в Пьемонте и пересекает Паданскую равнину с запада на восток. Основные города: Протекает через Турин и Пьяченцу. Регионы: Пьемонт, Ломбардия, Эмилия-Романья и Венето. Устье: Впадает в Адриатическое море (в Венецианском заливе), образуя обширную дельту.</span></li>
+            <li><span class="lang-it"><strong>L'Adige:</strong> È il secondo fiume italiano per lunghezza. Città principali: Passa per Trento e Verona. Regioni: Trentino-Alto Adige e Veneto. Foce: Sfocia nel Mar Adriatico, nel Golfo di Venezia.</span><span class="lang-ru"><strong>Адидже:</strong> Вторая по длине река Италии. Основные города: Протекает через Тренто и Верону. Регионы: Трентино-Альто-Адидже и Венето. Устье: Впадает в Адриатическое море, в Венецианский залив.</span></li>
+            <li><span class="lang-it"><strong>Il Tevere:</strong> È il fiume principale dell'Italia centrale. Città principali: Passa per Perugia e Roma. Regioni: Emilia-Romagna, Toscana, Umbria e Lazio. Foce: Sfocia nel Mar Tirreno.</span><span class="lang-ru"><strong>Тибр:</strong> Главная река Центральной Италии. Основные города: Протекает через Перуджу и Рим. Регионы: Эмилия-Романья, Тоскана, Умбрия и Лацио. Устье: Впадает в Тирренское море.</span></li>
+            <li><span class="lang-it"><strong>L'Arno:</strong> Attraversa la Toscana settentrionale. Città principali: Passa per Arezzo, Firenze, Empoli e Pisa. Regioni: Toscana. Foce: Sfocia nel Mar Ligure, vicino alla città di Pisa.</span><span class="lang-ru"><strong>Арно:</strong> Протекает по Северной Тоскане. Основные города: Проходит через Ареццо, Флоренцию, Эмполи и Пизу. Регион: Тоскана. Устье: Впадает в Лигурийское море, около города Пиза.</span></li>
+        </ul>
+        <p><span class="lang-it"><strong>Sintesi delle foci:</strong> Mar Adriatico (Est): Po, Adige. Mar Tirreno (Ovest): Tevere. Mar Ligure (Nord-Ovest): Arno.</span><span class="lang-ru"><strong>Сводка устьев:</strong> Адриатическое море (восток): По, Адидже. Тирренское море (запад): Тибр. Лигурийское море (северо-запад): Арно.</span></p>
+
+        <h3><span class="lang-it">Le pianure italiane</span><span class="lang-ru">Равнины Италии</span></h3>
+        <p><span class="lang-it"><strong>La Pianura Padana</strong> è la pianura più grande e importante d'Italia. Si trova nel Nord Italia e prende il nome dal fiume Po (in latino Padus), che la attraversa interamente da ovest a est prima di sfociare nel Mar Adriatico.</span><span class="lang-ru"><strong>Паданская равнина</strong> — самая большая и важная равнина Италии. Находится на севере Италии и названа по имени реки По (по-латински Padus), которая полностью пересекает ее с запада на восток, прежде чем впасть в Адриатическое море.</span></p>
+        <p><span class="lang-it">In generale, le pianure italiane si dividono in base alla loro posizione:</span><span class="lang-ru">В целом, итальянские равнины делятся по своему расположению:</span></p>
+        <ul>
+            <li><span class="lang-it"><strong>Pianure settentrionali:</strong> Principalmente la Pianura Padana (di origine alluvionale).</span><span class="lang-ru"><strong>Северные равнины:</strong> Главным образом Паданская равнина (аллювиального происхождения).</span></li>
+            <li><span class="lang-it"><strong>Pianure centrali:</strong> Come la Maremma (Toscana) e l'Agro Romano (Lazio).</span><span class="lang-ru"><strong>Центральные равнины:</strong> Например, Маремма (Тоскана) и Агро-Романо (Лацио).</span></li>
+            <li><span class="lang-it"><strong>Pianure meridionali:</strong> Come il Tavoliere delle Puglie (la seconda per estensione) e la Pianura Campana.</span><span class="lang-ru"><strong>Южные равнины:</strong> Например, Тавольере-делле-Пулье (вторая по величине) и Кампанская равнина.</span></li>
+        </ul>
+
+       <h3><span class="lang-it">I Laghi Italiani</span><span class="lang-ru">Итальянские озера</span></h3>
+<div class="image-grid">
+    <div class="image-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/5/5f/Panorama_lago_di_Garda.jpg" alt="Lago di Garda" loading="lazy">
+        <p><span class="lang-it">Garda</span><span class="lang-ru">Гарда</span></p>
+        <div class="caption"><span class="lang-it">370 km², più grande</span><span class="lang-ru">370 км², самое большое</span></div>
+    </div>
+    <div class="image-card">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/d/df/Lago_di_Como_-_panoramio_%282%29.jpg" alt="Lago di Como" loading="lazy">
+        <p><span class="lang-it">Como</span><span class="lang-ru">Комо</span></p>
+        <div class="caption"><span class="lang-it">410 m, più profondo</span><span class="lang-ru">410 м, самое глубокое</span></div>
+    </div>
+    <div class="image-card">
+        <img src="https://avatars.mds.yandex.net/i?id=0a20e7249e2e40bd5c7bcebbf417ed48dfcfbe7b-5884718-images-thumbs&n=13" alt="Lago Maggiore" loading="lazy">
+        <p><span class="lang-it">Maggiore</span><span class="lang-ru">Маджоре</span></p>
+        <div class="caption"><span class="lang-it">Confine Svizzera</span><span class="lang-ru">Граница со Швейцарией</span></div>
+    </div>
+</div>
+       
+        <p><span class="lang-it">In Italia i laghi si distinguono principalmente in due categorie: <strong>Laghi Alpini</strong> (di origine glaciale, forma allungata, più profondi) e <strong>Laghi degli Appennini</strong> (di origine vulcanica, forma circolare).</span><span class="lang-ru">В Италии озера делятся на две основные категории: <strong>Альпийские озера</strong> (ледникового происхождения, вытянутой формы, более глубокие) и <strong>Апеннинские озера</strong> (вулканического происхождения, круглой формы).</span></p>
+        <p><span class="lang-it"><strong>I principali laghi (I "Grandi Laghi"):</strong></span><span class="lang-ru"><strong>Главные озера (Великие озера):</strong></span></p>
+        <ul>
+            <li><span class="lang-it"><strong>Lago di Garda:</strong> Regioni: Lombardia, Veneto e Trentino-Alto Adige. Primato: È il lago più grande d'Italia con una superficie di 370 km².</span><span class="lang-ru"><strong>Озеро Гарда:</strong> Регионы: Ломбардия, Венето и Трентино-Альто-Адидже. Самое большое озеро Италии площадью 370 км².</span></li>
+            <li><span class="lang-it"><strong>Lago Maggiore:</strong> Regioni: Piemonte e Lombardia. Curiosità: È il secondo lago più grande d'Italia e segna il confine con la Svizzera.</span><span class="lang-ru"><strong>Лаго-Маджоре:</strong> Регионы: Пьемонт и Ломбардия. Интересный факт: Второе по величине озеро Италии, находится на границе со Швейцарией.</span></li>
+            <li><span class="lang-it"><strong>Lago di Como:</strong> Regione: Lombardia. Primati: È il terzo lago più grande, ma è il più profondo d'Italia (410 metri).</span><span class="lang-ru"><strong>Озеро Комо:</strong> Регион: Ломбардия. Третье по величине озеро, но самое глубокое в Италии (410 метров).</span></li>
+            <li><span class="lang-it"><strong>Lago Trasimeno:</strong> Regione: Umbria. Primato: È il quarto lago più grande d'Italia e il più esteso dell'Italia peninsulare.</span><span class="lang-ru"><strong>Тразименское озеро:</strong> Регион: Умбрия. Четвертое по величине озеро Италии и самое большое на Апеннинском полуострове.</span></li>
+        </ul>
+        <p><span class="lang-it"><strong>Altri laghi menzionati:</strong> In Lombardia: Lago d'Iseo. In Piemonte: Lago d'Orta. Nel Lazio (Laghi vulcanici): Lago di Bolsena (il più grande del Lazio), Lago di Bracciano (detto anche Lago Sabatino), Lago di Vico, Lago di Albano (conosciuto anche come Lago di Castel Gandolfo). In Puglia: Lago di Lesina e Lago di Varano (entrambi situati sulla penisola del Gargano).</span><span class="lang-ru"><strong>Другие упомянутые озера:</strong> В Ломбардии: Озеро Изео. В Пьемонте: Озеро Орта. В Лацио (вулканические озера): Больсена (самое большое в Лацио), Браччано (также называемое Сабатино), Вико, Альбано (также известное как озеро Кастель-Гандольфо). В Апулии: Лезина и Варано (оба расположены на полуострове Гаргано).</span></p>
+
+        <h3><span class="lang-it">Isole e arcipelaghi italiani</span><span class="lang-ru">Итальянские острова и архипелаги</span></h3>
+<div class="image-grid">
+    <div class="image-card">
+        <img src="https://irecommend.ru/sites/default/files/imagecache/copyright1/user-images/105299/JRb2FdRgRTKSzBmEbfBGA.JPG" alt="Sicilia" loading="lazy">
+        <p><span class="lang-it">Sicilia</span><span class="lang-ru">Сицилия</span></p>
+        <div class="caption">25.701 km²</div>
+    </div>
+    <div class="image-card">
+        <img src="https://avatars.mds.yandex.net/i?id=246ab71d948257c2997a4dc3e4195a7183187767-10698872-images-thumbs&n=13" alt="Sardegna" loading="lazy">
+        <p><span class="lang-it">Sardegna</span><span class="lang-ru">Сардиния</span></p>
+        <div class="caption">24.090 km²</div>
+    </div>
+</div>
+        <p><span class="lang-it"><strong>Le Grandi Isole:</strong> Sicilia (25.701 km², bagnata dal Mar Tirreno, Mar Ionio e Mar di Sicilia). Sardegna (bagnata dal Mar Tirreno, Mar di Sardegna e Mar Mediterraneo).</span><span class="lang-ru"><strong>Крупные острова:</strong> Сицилия (25 701 км², омывается Тирренским, Ионическим и Сицилийским морями). Сардиния (омывается Тирренским, Сардинским и Средиземным морями).</span></p>
+        <p><span class="lang-it"><strong>Arcipelaghi e Isole minori:</strong></span><span class="lang-ru"><strong>Архипелаги и малые острова:</strong></span></p>
+        <ul>
+            <li><span class="lang-it"><strong>Arcipelago Toscano (Toscana):</strong> Isola d'Elba (la più grande), Giannutri (la più piccola), Capraia, Gorgona, Isola del Giglio, Montecristo, Pianosa.</span><span class="lang-ru"><strong>Тосканский архипелаг (Тоскана):</strong> Эльба (самый большой), Джаннутри (самый маленький), Капрая, Горгона, Джильо, Монтекристо, Пианоза.</span></li>
+            <li><span class="lang-it"><strong>Arcipelago Campano (Campania):</strong> Situato nel Mar Tirreno, nel Golfo di Napoli. Ischia (l'isola più grande), Vivara (la più piccola), Capri, Procida, Nisida.</span><span class="lang-ru"><strong>Кампанийский архипелаг (Кампания):</strong> Находится в Тирренском море, в Неаполитанском заливе. Искья (самый большой остров), Вивара (самый маленький), Капри, Прочида, Низида.</span></li>
+            <li><span class="lang-it"><strong>Isole Eolie o Lipari (Sicilia):</strong> Situato nel Mar Tirreno, comprende vulcani attivi. Lipari (la più grande), Panarea (la più piccola), Salina, Stromboli (vulcano attivo), Alicudi, Filicudi, Vulcano (vulcano attivo).</span><span class="lang-ru"><strong>Эолийские или Липарские острова (Сицилия):</strong> Находятся в Тирренском море, включают действующие вулканы. Липари (самый большой), Панарея (самый маленький), Салина, Стромболи (действующий вулкан), Аликуди, Филикуди, Вулькано (действующий вулкан).</span></li>
+            <li><span class="lang-it"><strong>Isole Ponziane (Lazio):</strong> Situate nel Mar Tirreno, nel Golfo di Gaeta. Isole principali: Ponza, Ventotene.</span><span class="lang-ru"><strong>Понцианские острова (Лацио):</strong> Находятся в Тирренском море, в заливе Гаэта. Основные острова: Понца, Вентотене.</span></li>
+            <li><span class="lang-it"><strong>Isole Tremiti (Puglia):</strong> L'unico arcipelago italiano situato nel Mar Adriatico.</span><span class="lang-ru"><strong>Тремитские острова (Апулия):</strong> Единственный итальянский архипелаг, расположенный в Адриатическом море.</span></li>
+            <li><span class="lang-it"><strong>Isole Egadi (Sicilia):</strong> Situate nel Mar Mediterraneo, a ovest della costa siciliana.</span><span class="lang-ru"><strong>Эгадские острова (Сицилия):</strong> Находятся в Средиземном море, к западу от сицилийского побережья.</span></li>
+            <li><span class="lang-it"><strong>Altre Isole e Arcipelaghi in Sardegna:</strong> Arcipelago della Maddalena, Asinara, Isola di San Pietro, Isola di Sant'Antioco.</span><span class="lang-ru"><strong>Другие острова и архипелаги Сардинии:</strong> Архипелаг Маддалена, Азинара, Сан-Пьетро, Сант-Антиоко.</span></li>
+            <li><span class="lang-it"><strong>Isole Pelagie e altre (Sicilia):</strong> Pantelleria, Ustica, Isola delle Correnti (situata nel punto più a sud della Sicilia).</span><span class="lang-ru"><strong>Пелагские острова и другие (Сицилия):</strong> Пантеллерия, Устика, Изола-делле-Корренти (находится в самой южной точке Сицилии).</span></li>
+        </ul>
+
+        <h3><span class="lang-it">Organizzazione amministrativa (Regioni e Province)</span><span class="lang-ru">Административное устройство (регионы и провинции)</span></h3>
+        <p><span class="lang-it">L'Italia è divisa in 20 regioni, che a loro volta sono suddivise in province. Il numero di province varia notevolmente da regione a regione:</span><span class="lang-ru">Италия разделена на 20 регионов, которые в свою очередь делятся на провинции. Количество провинций значительно варьируется от региона к региону:</span></p>
+        <ul>
+            <li><span class="lang-it"><strong>Lombardia:</strong> 12 province (la regione con il maggior numero).</span><span class="lang-ru"><strong>Ломбардия:</strong> 12 провинций (регион с наибольшим количеством).</span></li>
+            <li><span class="lang-it"><strong>Toscana:</strong> 10 province.</span><span class="lang-ru"><strong>Тоскана:</strong> 10 провинций.</span></li>
+            <li><span class="lang-it"><strong>Sicilia ed Emilia-Romagna:</strong> 9 province ciascuna.</span><span class="lang-ru"><strong>Сицилия и Эмилия-Романья:</strong> по 9 провинций.</span></li>
+            <li><span class="lang-it"><strong>Piemonte:</strong> 8 province.</span><span class="lang-ru"><strong>Пьемонт:</strong> 8 провинций.</span></li>
+            <li><span class="lang-it"><strong>Veneto:</strong> 7 province.</span><span class="lang-ru"><strong>Венето:</strong> 7 провинций.</span></li>
+            <li><span class="lang-it"><strong>Puglia:</strong> 6 province.</span><span class="lang-ru"><strong>Апулия:</strong> 6 провинций.</span></li>
+            <li><span class="lang-it"><strong>Lazio, Calabria, Sardegna, Campania e Marche:</strong> 5 province ciascuna.</span><span class="lang-ru"><strong>Лацио, Калабрия, Сардиния, Кампания и Марке:</strong> по 5 провинций.</span></li>
+            <li><span class="lang-it"><strong>Liguria ed Abruzzo:</strong> 4 province ciascuna.</span><span class="lang-ru"><strong>Лигурия и Абруццо:</strong> по 4 провинции.</span></li>
+        </ul>
+        <p><span class="lang-it"><strong>Regioni a Statuto Speciale</strong> (5 regioni godono di autonomia): Sicilia, Sardegna, Valle d'Aosta, Trentino-Alto Adige, Friuli-Venezia Giulia.</span><span class="lang-ru"><strong>Регионы с особым статусом</strong> (5 регионов обладают автономией): Сицилия, Сардиния, Валле-д'Аоста, Трентино-Альто-Адидже, Фриули-Венеция-Джулия.</span></p>
+        <p><span class="lang-it"><strong>Esempi di Città e Province (Porti e Amministrazione):</strong> Toscana: porti a Livorno e Massa-Carrara, Piombino. Puglia: Bari, Taranto, Brindisi. Liguria: Genova, La Spezia, Savona, Imperia. Campania: Napoli e Salerno.</span><span class="lang-ru"><strong>Примеры городов и провинций (порты и администрация):</strong> Тоскана: порты в Ливорно, Масса-Каррара, Пьомбино. Апулия: Бари, Таранто, Бриндизи. Лигурия: Генуя, Ла-Специя, Савона, Империя. Кампания: Неаполь и Салерно.</span></p>
+        <p><span class="lang-it"><strong>Il ruolo del Capoluogo:</strong> Roma è il capoluogo del Lazio e la capitale della Repubblica. Milano è il capoluogo della Lombardia, la regione più ricca. Torino (Piemonte) è stata la prima capitale del Regno d'Italia.</span><span class="lang-ru"><strong>Роль столиц регионов:</strong> Рим — столица Лацио и столица Республики. Милан — столица Ломбардии, самого богатого региона. Турин (Пьемонт) был первой столицей Королевства Италия.</span></p>
+    </section>
+
+    <!-- ========== STORIA ========== -->
+    <section id="storia">
+        <h2><i class="fas fa-scroll"></i> <span class="lang-it">Un Viaggio nella Storia d'Italia</span><span class="lang-ru">Путешествие по истории Италии</span></h2>
+
+        <h3><span class="lang-it">L'Età Antica (753 a.C. - 476 d.C.)</span><span class="lang-ru">Древний период (753 г. до н.э. - 476 г. н.э.)</span></h3>
+        <p><span class="lang-it"><strong>1) Gli Imperatori Romani</strong></span><span class="lang-ru"><strong>1) Римские императоры</strong></span></p>
+                <div class="image-grid">
+            <div class="image-card"><img src="https://s.yimg.com/ny/api/res/1.2/KvhNilhQJKWxcZoXP0JKSQ--/YXBwaWQ9aGlnaGxhbmRlcjt3PTk2MDtoPTY0MDtjZj13ZWJw/https://media.zenfs.com/en/live_science_953/141bd37bd501c863fa493c3e9a8e7873" alt="Augusto" class="circle-image" loading="lazy"><p><span class="lang-it">Augusto</span><span class="lang-ru">Август</span></p></div>
+            <div class="image-card"><img src="https://avatars.dzeninfra.ru/get-zen_doc/271828/pub_656c5f726e45c80d07a1dacb_656c639a05476c49d8f65f92/scale_1200" alt="Traiano" class="circle-image" loading="lazy"><p><span class="lang-it">Traiano</span><span class="lang-ru">Траян</span></p></div>
+            <div class="image-card"><img src="https://avatars.mds.yandex.net/i?id=50f44fa0f6c9f4ce67d0ed8795cfccb3_l-8259609-images-thumbs&n=13" alt="Gaio Giulio Cesare" class="circle-image" loading="lazy"><p><span class="lang-it">Gaio Giulio Cesare</span><span class="lang-ru">Гай Юлий Цезарь</span></p></div>
+        </div>
+        <div class="lang-block-it">
+            <p>La storia di Roma antica rappresenta il pilastro fondamentale su cui poggia l'intera civiltà occidentale, un percorso millenario che ha trasformato un piccolo villaggio di pastori sul colle Palatino nel più vasto e organizzato impero dell'antichità. La tradizione fissa la fondazione della città al 21 aprile 753 a.C. ad opera di Romolo, il primo dei sette re che governarono nella fase monarchica, durante la quale vennero gettate le basi delle istituzioni religiose e civili. Con la cacciata di Tarquinio il Superbo e l'avvento della Repubblica, il potere passò nelle mani del Senato e dei consoli, portando Roma a una straordinaria espansione militare nel Mediterraneo. In questo clima emerse la figura monumentale di Giulio Cesare, condottiero e statista di eccezionale ingegno, il quale, dopo la conquista della Gallia, accentrò il potere nelle proprie mani, segnando il tramonto definitivo delle istituzioni repubblicane.</p>
+            <p>Il passaggio all'Impero si consolidò con Ottaviano Augusto, il primo imperatore, che seppe garantire a Roma un lungo periodo di pace e prosperità noto come Pax Romana. Sotto il suo principato, le arti e le lettere conobbero uno splendore insuperato grazie a poeti come Virgilio, autore dell'Eneide, e Orazio. L'ingegneria romana espresse la propria grandezza nella costruzione di infrastrutture colossali: acquedotti, terme e anfiteatri, tra cui spicca il Colosseo, inaugurato dalla dinastia Flavia. Un'altra figura cruciale fu l'imperatore Costantino, che con l'Editto di Milano del 313 d.C. riconobbe la libertà di culto ai cristiani e trasferì la capitale a Costantinopoli, spostando il baricentro dell'impero verso Oriente. La complessa parabola di Roma antica si concluse ufficialmente nel 476 d.C., quando il capo barbaro Odoacre depose l'ultimo imperatore d'Occidente, Romolo Augustolo, segnando convenzionalmente l'inizio del Medioevo.</p>
+            <p><strong>GIULIO CESARE: IL PASSAGGIO DALLA REPUBBLICA ALL'IMPERO</strong><br>Gaio Giulio Cesare è la figura più carismatica della storia romana, colui che ha saputo trasformare le istituzioni di Roma, aprendo la strada al dominio imperiale. Cesare comprese che il vecchio sistema repubblicano, basato sul potere del Senato, non era più in grado di gestire un dominio così vasto. La sua ascesa iniziò con il Primo Triunvirato, ma fu la conquista della Gallia a consacrare il suo genio militare e la sua popolarità. In otto anni di campagne, Cesare sottomise popolazioni bellicose e descrisse le sue imprese nei Commentarii de bello Gallico, un'opera di straordinario valore letterario.</p>
+            <p>Il punto di svolta avvenne nel 49 a.C., quando Cesare attraversò il fiume Rubicone pronunciando la celebre frase "Alea iacta est" (Il dado è tratto), dando inizio alla guerra civile contro Pompeo. Nominato "dittatore a vita", avviò riforme radicali: riordinò il calendario, distribuì terre ai veterani e concesse la cittadinanza a molte province. Tuttavia, il suo potere assoluto spaventò i difensori delle libertà repubblicane. Il 15 marzo del 44 a.C. (le idi di marzo), Cesare cadde vittima di una congiura guidata da Bruto e Cassio all'interno del Senato. Nonostante la sua morte, il processo di trasformazione dello Stato era ormai irreversibile.</p>
+            <p><strong>OTTAVIANO AUGUSTO E LA NASCITA DELL'IMPERO</strong><br>Dopo la morte di Cesare, il potere passò al suo giovane erede, Ottaviano, che dopo aver sconfitto Marco Antonio e Cleopatra nella battaglia di Azio (31 a.C.), divenne l'unico arbitro del mondo romano. Nel 27 a.C. ricevette dal Senato il titolo di Augusto, segnando l'inizio ufficiale dell'Impero Romano. Pur mantenendo formalmente le istituzioni repubblicane, Augusto accentrò su di sé tutti i poteri civili, militari e religiosi, diventando Princeps e Pontifex Maximus.</p>
+            <p>Il suo lungo principato inaugurò la Pax Romana, un periodo di stabilità e prosperità che durò circa due secoli. Augusto riorganizzò l'amministrazione delle province, protesse i confini dell'impero con un esercito professionale e diede inizio a un monumentale programma di opere pubbliche, affermando di aver "trovato una città di mattoni e di averla lasciata di marmo". Fu un grande protettore delle arti; grazie al suo consigliere Mecenate, favorì la fioritura di una generazione di poeti sommi come Virgilio, autore dell'Eneide, e Orazio. Alla sua morte, avvenuta nel 14 d.C., Augusto lasciò un impero solido e una struttura politica che sarebbe sopravvissuta per secoli, diventando il modello per ogni futuro sovrano europeo.</p>
+        </div>
+        <div class="lang-block-ru">
+            <p>История Древнего Рима представляет собой фундаментальную основу, на которой зиждется вся западная цивилизация, — тысячелетний путь, превративший маленькую деревушку пастухов на Палатинском холме в самую обширную и организованную империю древности. Традиция относит основание города к 21 апреля 753 г. до н.э. Ромулом, первым из семи царей, правивших в монархический период, когда были заложены основы религиозных и гражданских институтов. С изгнанием Тарквиния Гордого и установлением Республики власть перешла в руки Сената и консулов, что привело Рим к необычайной военной экспансии в Средиземноморье. В этой атмосфере возникла монументальная фигура Юлия Цезаря, полководца и государственного деятеля исключительного ума, который после завоевания Галлии сосредоточил власть в своих руках, ознаменовав окончательный закат республиканских институтов.</p>
+            <p>Переход к Империи закрепился с Октавианом Августом, первым императором, который смог обеспечить Риму долгий период мира и процветания, известный как Pax Romana (Римский мир). В период его принципата искусства и словесность достигли непревзойденного расцвета благодаря таким поэтам, как Вергилий, автор «Энеиды», и Гораций. Римская инженерия выразила свое величие в строительстве колоссальных сооружений: акведуков, терм и амфитеатров, среди которых выделяется Колизей, открытый при династии Флавиев. Другой ключевой фигурой был император Константин, который Миланским эдиктом 313 г. н.э. признал свободу вероисповедания для христиан и перенес столицу в Константинополь, сместив центр тяжести империи на Восток. Сложная траектория Древнего Рима официально завершилась в 476 г. н.э., когда вождь варваров Одоакр низложил последнего императора Запада Ромула Августула, что условно считается началом Средневековья.</p>
+            <p><strong>ЮЛИЙ ЦЕЗАРЬ: ПЕРЕХОД ОТ РЕСПУБЛИКИ К ИМПЕРИИ</strong><br>Гай Юлий Цезарь — самая харизматичная фигура в римской истории, сумевший преобразовать институты Рима, открыв путь к имперскому правлению. Цезарь понял, что старая республиканская система, основанная на власти Сената, больше не способна управлять столь обширными владениями. Его восхождение началось с Первого триумвирата, но именно завоевание Галлии утвердило его военный гений и популярность. За восемь лет кампаний Цезарь подчинил воинственные народы и описал свои подвиги в «Записках о Галльской войне» — произведении выдающейся литературной ценности.</p>
+            <p>Переломный момент наступил в 49 г. до н.э., когда Цезарь перешел реку Рубикон, произнеся знаменитую фразу «Alea iacta est» (Жребий брошен), положив начало гражданской войне против Помпея. Назначенный «пожизненным диктатором», он начал радикальные реформы: упорядочил календарь, раздал земли ветеранам и предоставил гражданство многим провинциям. Однако его абсолютная власть испугала защитников республиканских свобод. 15 марта 44 г. до н.э. (в мартовские иды) Цезарь пал жертвой заговора, возглавляемого Брутом и Кассием в стенах Сената. Несмотря на его смерть, процесс трансформации государства был уже необратим.</p>
+            <p><strong>ОКТАВИАН АВГУСТ И РОЖДЕНИЕ ИМПЕРИИ</strong><br>После смерти Цезаря власть перешла к его юному наследнику Октавиану, который, разгромив Марка Антония и Клеопатру в битве при Акциуме (31 г. до н.э.), стал единоличным правителем римского мира. В 27 г. до н.э. он получил от Сената титул Августа, что ознаменовало официальное начало Римской империи. Формально сохраняя республиканские институты, Август сосредоточил в своих руках всю гражданскую, военную и религиозную власть, став Принцепсом и Великим понтификом.</p>
+            <p>Его долгий принципат открыл эру Pax Romana — периода стабильности и процветания, длившегося около двух столетий. Август реорганизовал управление провинциями, защищал границы империи с помощью профессиональной армии и начал монументальную программу общественных работ, заявив, что «принял Рим кирпичным, а оставляет мраморным». Он был великим покровителем искусств; благодаря его советнику Меценату расцвело поколение величайших поэтов, таких как Вергилий, автор «Энеиды», и Гораций. К моменту своей смерти в 14 г. н.э. Август оставил прочную империю и политическую структуру, которая просуществовала столетия, став образцом для каждого будущего европейского правителя.</p>
+        </div>
+        <ul>
+            <li><span class="lang-it"><strong>Augusto:</strong> Il primo imperatore di Roma.</span><span class="lang-ru"><strong>Август:</strong> Первый римский император.</span></li>
+            <li><span class="lang-it"><strong>Tiberio, Caligola e Claudio:</strong> Successori della dinastia Giulio-Claudia.</span><span class="lang-ru"><strong>Тиберий, Калигула и Клавдий:</strong> Преемники из династии Юлиев-Клавдиев.</span></li>
+            <li><span class="lang-it"><strong>Nerone:</strong> L'ultimo imperatore della dinastia Giulio-Claudia.</span><span class="lang-ru"><strong>Нерон:</strong> Последний император династии Юлиев-Клавдиев.</span></li>
+            <li><span class="lang-it"><strong>Vespasiano:</strong> Diede inizio alla costruzione del Colosseo.</span><span class="lang-ru"><strong>Веспасиан:</strong> Начал строительство Колизея.</span></li>
+            <li><span class="lang-it"><strong>Tito:</strong> Figlio di Vespasiano, portò a compimento e inaugurò il Colosseo (Anfiteatro Flavio).</span><span class="lang-ru"><strong>Тит:</strong> Сын Веспасиана, завершил строительство и открыл Колизей (амфитеатр Флавиев).</span></li>
+            <li><span class="lang-it"><strong>Nerva:</strong> Il primo degli "imperatori adottivi".</span><span class="lang-ru"><strong>Нерва:</strong> Первый из «хороших императоров» (приемных императоров).</span></li>
+            <li><span class="lang-it"><strong>Traiano:</strong> Definito "il migliore" (Optimus Princeps), sotto il quale l'impero raggiunse la sua massima estensione.</span><span class="lang-ru"><strong>Траян:</strong> Прозванный «наилучшим» (Optimus Princeps), при котором империя достигла максимальных размеров.</span></li>
+            <li><span class="lang-it"><strong>Adriano:</strong> Sotto il suo regno fu ricostruito il Pantheon, uno dei monumenti meglio conservati.</span><span class="lang-ru"><strong>Адриан:</strong> В его правление был перестроен Пантеон, один из наиболее сохранившихся памятников.</span></li>
+            <li><span class="lang-it"><strong>Marco Aurelio:</strong> L'ultimo dei grandi imperatori adottivi, noto anche come l'imperatore filosofo.</span><span class="lang-ru"><strong>Марк Аврелий:</strong> Последний из великих императоров, известный также как император-философ.</span></li>
+            <li><span class="lang-it"><strong>Romolo Augustolo:</strong> L'ultimo imperatore dell'Impero Romano d'Occidente.</span><span class="lang-ru"><strong>Ромул Августул:</strong> Последний император Западной Римской империи.</span></li>
+        </ul>
+        <p><span class="lang-it"><strong>Monumenti Antichi citati:</strong> Il Colosseo (completato sotto Tito), Il Pantheon (ricostruito da Adriano), Il Campidoglio (luogo sacro e fulcro del potere civile).</span><span class="lang-ru"><strong>Упоминаемые древние памятники:</strong> Колизей (завершен при Тите), Пантеон (перестроен Адрианом), Капитолий (священное место и центр гражданской власти).</span></p>
+
+        <h3><span class="lang-it">Il Medioevo (476 - 1492)</span><span class="lang-ru">Средневековье (476 - 1492)</span></h3>
+       
+                  <div class="image-grid">
+            <div class="image-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7a/Bronze_Bust_of_Dante_Alighieri-Dante%27s_house-Florence.jpg/640px-Bronze_Bust_of_Dante_Alighieri-Dante%27s_house-Florence.jpg" alt="Dante" loading="lazy"><p><span class="lang-it">Dante</span><span class="lang-ru">Данте</span></p></div>
+            <div class="image-card"><img src="https://avatars.mds.yandex.net/i?id=bfcb884a52c8dc9b4680846c2201dbc503dc1e9a-4824087-images-thumbs&n=13" alt="Petrarca" loading="lazy"><p><span class="lang-it">Petrarca</span><span class="lang-ru">Петрарка</span></p></div>
+            <div class="image-card"><img src="https://avatars.mds.yandex.net/i?id=a976153373ff11a7cc2a249a67481cec_sr-9182206-images-thumbs&n=13" alt="Boccaccio" loading="lazy"><p><span class="lang-it">Boccaccio</span><span class="lang-ru">Боккаччо</span></p></div>
+        </div>
+        <div class="lang-block-it">
+            <p>Il Medioevo italiano, lontano dall'essere un'epoca di pura decadenza, costituì il laboratorio in cui nacque la coscienza nazionale e la lingua volgare. Dopo secoli di invasioni e frammentazione feudale, la rinascita dell'anno Mille portò alla fioritura dei Comuni, città-stato dell'Italia centro-settentrionale dove una nuova e dinamica classe borghese rivendicò l'autonomia dal potere imperiale. Lo scontro decisivo avvenne contro l'imperatore tedesco Federico Barbarossa, il quale cercò invano di limitare le libertà comunali; la sua sconfitta nella battaglia di Legnano del 1176 ad opera della Lega Lombarda rimane uno dei simboli più forti della resistenza italiana contro lo straniero. Contemporaneamente, nel Mezzogiorno, il re Federico II di Svevia, colto e illuminato "Stupor Mundi", trasformò il suo regno in un centro di avanguardia scientifica e poetica, favorendo la nascita della Scuola Siciliana.</p>
+            <p>In ambito religioso e sociale, il messaggio di povertà e amore per la natura di San Francesco d'Assisi rinnovò profondamente la spiritualità del tempo, regalando alla letteratura il primo grande capolavoro in volgare: il Cantico delle Creature. Ma il vertice del pensiero medievale fu raggiunto dalle "Tre Corone": Dante Alighieri, che con la Divina Commedia operò la sintesi universale del sapere del tempo diventando il padre della lingua italiana; Francesco Petrarca, che con il Canzoniere influenzò per secoli la lirica europea; e Giovanni Boccaccio, che nel Decameron descrisse con realismo e ironia la società del Trecento. Questo fervore culturale trovò riscontro nell'arte di Giotto, il quale, rompendo con la tradizione bizantina, introdusse la tridimensionalità e l'espressività umana nei suoi affreschi, aprendo la strada verso il Rinascimento. Non meno importanti furono le Repubbliche Marinare (Venezia, Genova, Pisa e Amalfi), che garantirono all'Italia il dominio economico e commerciale su tutto il Mediterraneo.</p>
+        </div>
+        <div class="lang-block-ru">
+            <p>Итальянское Средневековье, далекое от того, чтобы быть эпохой чистого упадка, стало лабораторией, в которой родилось национальное самосознание и народный язык. После столетий нашествий и феодальной раздробленности подъем тысячного года привел к расцвету Коммун — городов-государств Северной и Центральной Италии, где новый динамичный класс буржуазии отстоял автономию от императорской власти. Решающее столкновение произошло с германским императором Фридрихом Барбароссой, который тщетно пытался ограничить свободы коммун; его поражение в битве при Леньяно в 1176 году от войск Ломбардской лиги остается одним из самых сильных символов итальянского сопротивления чужеземцам. Одновременно на юге король Фридрих II Швабский, образованный и просвещенный «Stupor Mundi» (Удивление мира), превратил свое королевство в центр научного и поэтического авангарда, способствуя зарождению Сицилийской школы.</p>
+            <p>В религиозной и социальной сфере проповедь бедности и любви к природе святого Франциска Ассизского глубоко обновила духовность того времени, подарив литературе первый великий шедевр на народном языке — «Гимн брату Солнцу». Но вершиной средневековой мысли стали «Три короны»: Данте Алигьери, который своей «Божественной комедией» осуществил универсальный синтез знаний того времени, став отцом итальянского языка; Франческо Петрарка, чей «Канцоньере» веками влиял на европейскую лирику; и Джованни Боккаччо, в «Декамероне» с реализмом и иронией описавший общество XIV века. Этот культурный подъем нашел отражение в искусстве Джотто, который, порывая с византийской традицией, ввел во фрески трехмерность и человеческую выразительность, открывая путь к Возрождению. Не менее важны были Морские республики (Венеция, Генуя, Пиза и Амальфи), обеспечившие Италии экономическое и торговое господство на всем Средиземноморье.</p>
+        </div>
+        <ul>
+            <li><span class="lang-it"><strong>Dante Alighieri (Firenze 1265 - Ravenna 1321):</strong> Autore della "Divina Commedia", considerato il "Sommo Poeta" e il padre della lingua italiana.</span><span class="lang-ru"><strong>Данте Алигьери (Флоренция 1265 - Равенна 1321):</strong> Автор «Божественной комедии», считающийся «Верховным поэтом» и отцом итальянского языка.</span></li>
+            <li><span class="lang-it"><strong>Francesco Petrarca (Arezzo 1304 - Arquà 1374):</strong> Famoso per il "Canzoniere" dedicato a Laura. La sua opera ha influenzato tutta la poesia lirica europea.</span><span class="lang-ru"><strong>Франческо Петрарка (Ареццо 1304 - Аркуа 1374):</strong> Прославился «Канцоньере», посвященным Лауре. Его творчество повлияло на всю европейскую лирическую поэзию.</span></li>
+            <li><span class="lang-it"><strong>Giovanni Boccaccio (Certaldo 1313 - 1375):</strong> Autore del "Decameron", 100 novelle durante la peste nera del 1348.</span><span class="lang-ru"><strong>Джованни Боккаччо (Чертальдо 1313 - 1375):</strong> Автор «Декамерона» — 100 новелл, рассказанных во время чумы 1348 года.</span></li>
+        </ul>
+        <p><span class="lang-it"><strong>Contesto Storico e Culturale:</strong> La Peste Nera (1348), Lo Stato della Chiesa (Lazio, Umbria, Marche, Romagna), il volgare sostituisce il latino.</span><span class="lang-ru"><strong>Исторический и культурный контекст:</strong> Черная смерть (чума 1348 года), Папская область (Лацио, Умбрия, Марке, Романья), народный язык (вольгаре) вытесняет латынь.</span></p>
+
+        <h3><span class="lang-it">Il Rinascimento (XIV - XVI secolo)</span><span class="lang-ru">Эпоха Возрождения (XIV - XVI века)</span></h3>
+        <div class="lang-block-it">
+            <p>Il Rinascimento rappresenta l'apice della civiltà italiana, un periodo di straordinaria fioritura che mise l'uomo, la sua ragione e la sua creatività al centro dell'universo, rompendo con la visione teocentrica medievale. Questo movimento trovò la sua culla a Firenze, governata dalla famiglia Medici e in particolare da Lorenzo il Magnifico, il quale, agendo come un raffinato mecenate, protesse e finanziò i più grandi artisti del suo tempo. Il Rinascimento fu l'epoca dell'Uomo Universale, incarnato perfettamente da Leonardo da Vinci, pittore, scienziato e inventore, la cui opera simboleggia l'unione perfetta tra arte e indagine scientifica. Accanto a lui, la titanica figura di Michelangelo Buonarroti dominò la scena artistica con la potenza delle sue sculture, come il David, e l'imponenza degli affreschi della Cappella Sistina, dove il corpo umano viene celebrato nella sua massima perfezione.</p>
+            <p>La ricerca dell'armonia, della proporzione e della grazia trovò il suo interprete ideale in Raffaello Sanzio, le cui Stanze Vaticane rimangono un modello di equilibrio classico. Ma il Rinascimento fu anche il tempo della riflessione politica moderna con Niccolò Machiavelli, che nel trattato Il Principe analizzò con crudo realismo le leggi del potere, e della grande letteratura epica di Ludovico Ariosto e Torquato Tasso. Nelle corti di Roma, Milano, Mantova e Ferrara, l'aristocrazia italiana divenne il modello di eleganza e cultura per tutte le monarchie europee. Questo periodo di supremazia culturale coincise però con una debolezza politica e militare che espose l'Italia alle invasioni delle grandi potenze straniere (Francia e Spagna), portando alla fine dell'indipendenza degli stati italiani ma lasciando un patrimonio artistico che ancora oggi definisce l'identità del Paese.</p>
+        </div>
+        <div class="lang-block-ru">
+            <p>Ренессанс представляет собой вершину итальянской цивилизации, период необычайного расцвета, который поставил человека, его разум и творчество в центр вселенной, порвав со средневековым теоцентрическим мировоззрением. Это движение зародилось во Флоренции, которой правила семья Медичи, и в особенности Лоренцо Великолепный, который, выступая как утонченный меценат, покровительствовал и финансировал величайших художников своего времени. Возрождение было эпохой Универсального человека, идеально воплощенного в Леонардо да Винчи — художнике, ученом и изобретателе, чье творчество символизирует совершенный союз искусства и научного поиска. Рядом с ним титаническая фигура Микеланджело Буонарроти доминировала в художественной среде мощью своих скульптур, таких как «Давид», и величием фресок Сикстинской капеллы, где человеческое тело прославляется в его наивысшем совершенстве.</p>
+            <p>Поиск гармонии, пропорции и грации нашел своего идеального интерпретатора в Рафаэле Санти, чьи Станцы в Ватикане остаются образцом классического равновесия. Но Возрождение было также временем современной политической мысли с Никколо Макиавелли, который в трактате «Государь» с суровым реализмом проанализировал законы власти, и великой эпической литературы Лудовико Ариосто и Торквато Тассо. При дворах Рима, Милана, Мантуи и Феррары итальянская аристократия стала образцом элегантности и культуры для всех европейских монархий. Однако этот период культурного превосходства совпал с политической и военной слабостью, которая сделала Италию уязвимой для вторжений великих иностранных держав (Франции и Испании), что привело к утрате независимости итальянских государств, но оставило художественное наследие, которое до сих пор определяет идентичность страны.</p>
+        </div>
+        <p><span class="lang-it"><strong>1) I Centri del Rinascimento:</strong> Venezia, Vicenza, Verona (Nord-Est); Mantova, Milano (Lombardia); Pisa, Firenze, Siena (cuore toscano sotto i Medici); Perugia, Urbino (centro); Roma (papato); Napoli, Ferrara.</span><span class="lang-ru"><strong>1) Центры Возрождения:</strong> Венеция, Виченца, Верона (северо-восток); Мантуя, Милан (Ломбардия); Пиза, Флоренция, Сиена (тосканское сердце под властью Медичи); Перуджа, Урбино (центр); Рим (папство); Неаполь, Феррара.</span></p>
+        <p><span class="lang-it"><strong>2) Personaggi e Famiglie influenti:</strong> I Medici (Cosimo e Lorenzo il Magnifico), mecenati.</span><span class="lang-ru"><strong>2) Влиятельные личности и семьи:</strong> Медичи (Козимо и Лоренцо Великолепный), меценаты.</span></p>
+        <p><span class="lang-it"><strong>3) Letteratura del Rinascimento (Cinquecento):</strong></span><span class="lang-ru"><strong>3) Литература Возрождения (Чинквеченто):</strong></span></p>
+        <ul>
+            <li><span class="lang-it"><strong>Ludovico Ariosto:</strong> Autore dell'"Orlando furioso".</span><span class="lang-ru"><strong>Лудовико Ариосто:</strong> Автор «Неистового Орландо».</span></li>
+            <li><span class="lang-it"><strong>Niccolò Machiavelli:</strong> "Il Principe" (1513), fondatore della scienza politica moderna.</span><span class="lang-ru"><strong>Никколо Макиавелли:</strong> «Государь» (1513), основатель современной политической науки.</span></li>
+            <li><span class="lang-it"><strong>Torquato Tasso:</strong> "Gerusalemme liberata" (1581).</span><span class="lang-ru"><strong>Торквато Тассо:</strong> «Освобожденный Иерусалим» (1581).</span></li>
+        </ul>
+        <p><span class="lang-it"><strong>4) Scienza e Arte:</strong> Galileo Galilei (nato a Pisa nel 1564), metodo scientifico sperimentale.</span><span class="lang-ru"><strong>4) Наука и искусство:</strong> Галилео Галилей (родился в Пизе в 1564), экспериментальный научный метод.</span></p>
+
+        <h3><span class="lang-it">Il Risorgimento Italiano</span><span class="lang-ru">Рисорджименто (Объединение Италии)</span></h3>
+        <p><span class="lang-it"><strong>4 Protagonisti (I "Padri della Patria"):</strong></span><span class="lang-ru"><strong>4 главных героя («Отцы Отечества»):</strong></span></p>
+               <div class="image-grid">
+            <div class="image-card"><img src="https://westernciv.com/wp-content/uploads/2016/05/hqdefault.jpg" alt="Mazzini" loading="lazy"><p><span class="lang-it">Mazzini</span><span class="lang-ru">Мадзини</span></p><div class="caption"><span class="lang-it">Cuore</span><span class="lang-ru">Сердце</span></div></div>
+            <div class="image-card"><img src="https://pravtaganrog.ru/wp-content/uploads/2017/04/giuseppe_garibaldi4_cr.jpg" alt="Giuseppe Garibaldi" loading="lazy"><p><span class="lang-it">Giuseppe Garibaldi</span><span class="lang-ru">Джузеппе Гарибальди</span></p><div class="caption"><span class="lang-it">"l'eroe dei due mondi"</span><span class="lang-ru">"герой двух миров"</span></div></div>
+            <div class="image-card"><img src="https://www.fattiperlastoria.it/wp-content/uploads/2019/04/Cavour-Francesco-Hayez-e1590917792748-770x570.jpg" alt="Cavour" loading="lazy"><p><span class="lang-it">Camillo Benso, conte di Cavour</span><span class="lang-ru">Камилло Бензо, граф Кавур</span></p><div class="caption"><span class="lang-it">Presidente del Consiglio dei ministri</span><span class="lang-ru">Председатель Совета министров</span></div></div>
+            <div class="image-card"><img src="https://rus.team/images/article/66065/2020-03-16_616-153273_627.webp" alt="Vittorio Emanuele II" loading="lazy"><p><span class="lang-it">Vittorio Emanuele II</span><span class="lang-ru">Виктор Эммануил II</span></p><div class="caption"><span class="lang-it">primo Re d'Italia</span><span class="lang-ru">первый король Италии</span></div></div>
+        </div>
+        <div class="lang-block-it">
+            <p>Il Risorgimento è il processo storico, politico e culturale che nel corso del XIX secolo portò alla fine della dominazione straniera e all'unificazione dell'Italia in un solo Stato. Dopo il Congresso di Vienna del 1815, l'Italia era nuovamente divisa e soggetta all'influenza austriaca, ma il desiderio di libertà alimentò società segrete come la Carboneria e moti rivoluzionari. La figura centrale del pensiero democratico fu Giuseppe Mazzini, fondatore della Giovine Italia, che predicò instancabilmente l'ideale di un'Italia unita, libera e repubblicana. La sua azione fu affiancata da quella diplomatica e politica di Camillo Benso, conte di Cavour, primo ministro del Regno di Sardegna, il quale comprese che l'Unità poteva essere raggiunta solo attraverso alleanze internazionali e una modernizzazione economica del Piemonte.</p>
+            <p>Il braccio armato dell'unificazione fu Giuseppe Garibaldi, il leggendario "Eroe dei due mondi", che con la Spedizione dei Mille nel 1860 partì da Quarto con un piccolo esercito di volontari in camicia rossa, liberando il Regno delle Due Sicilie dal dominio borbonico e consegnando le terre conquistate al re Vittorio Emanuele II. Fu proprio Vittorio Emanuele II a essere proclamato primo Re d'Italia il 17 marzo 1861 a Torino. Il processo unitario si completò attraverso le tre Guerre d'Indipendenza: la prima nel 1848, che si concluse con una sconfitta ma accese il sentimento nazionale; la seconda nel 1859, che portò all'annessione della Lombardia; e la terza nel 1866, che permise la liberazione del Veneto. L'atto finale fu la Breccia di Porta Pia il 20 settembre 1870, con la quale le truppe italiane entrarono a Roma, ponendo fine al millenario potere temporale dei Papi e rendendo la Città Eterna la capitale definitiva del Regno nel 1871.</p>
+        </div>
+        <div class="lang-block-ru">
+            <p>Рисорджименто — это исторический, политический и культурный процесс, который в XIX веке привел к прекращению иностранного господства и объединению Италии в единое государство. После Венского конгресса 1815 года Италия снова была разделена и находилась под австрийским влиянием, но стремление к свободе питало тайные общества, такие как карбонарии, и революционные движения. Центральной фигурой демократической мысли был Джузеппе Мадзини, основатель «Молодой Италии», неустанно проповедовавший идеал единой, свободной и республиканской Италии. Его деятельность дополнялась дипломатическими и политическими усилиями Камилло Бензо, графа Кавура, премьер-министра Сардинского королевства, который понимал, что объединение может быть достигнуто только через международные союзы и экономическую модернизацию Пьемонта.</p>
+            <p>Вооруженной рукой объединения стал Джузеппе Гарибальди, легендарный «Герой двух миров», который в 1860 году с «Экспедицией тысячи» отплыл из Кварто с небольшим отрядом добровольцев в красных рубашках, освободил Королевство Обеих Сицилий от власти Бурбонов и передал завоеванные земли королю Виктору Эммануилу II. Именно Виктор Эммануил II был провозглашен первым королем Италии 17 марта 1861 года в Турине. Процесс объединения завершился через три войны за независимость: первую в 1848 году, закончившуюся поражением, но разжегшую национальное чувство; вторую в 1859 году, приведшую к присоединению Ломбардии; и третью в 1866 году, позволившую освободить Венето. Финальным актом стал прорыв у Порта Пиа 20 сентября 1870 года, когда итальянские войска вошли в Рим, положив конец тысячелетней светской власти пап и сделав Вечный город окончательной столицей Королевства в 1871 году.</p>
+        </div>
+        <ul>
+            <li><span class="lang-it"><strong>Giuseppe Mazzini (Il "Cuore"):</strong> Fondatore della "Giovine Italia". Obiettivo: repubblica democratica e unitaria.</span><span class="lang-ru"><strong>Джузеппе Мадзини («Сердце»):</strong> Основатель «Молодой Италии». Цель: демократическая и единая республика.</span></li>
+            <li><span class="lang-it"><strong>Giuseppe Garibaldi (L' "Eroe dei due mondi"):</strong> Guidò la Spedizione dei Mille nel 1860.</span><span class="lang-ru"><strong>Джузеппе Гарибальди («Герой двух миров»):</strong> Возглавил «Экспедицию тысячи» в 1860 году.</span></li>
+            <li><span class="lang-it"><strong>Camillo Benso, Conte di Cavour (La "Mente"):</strong> Primo Ministro del Regno di Sardegna, diplomatico.</span><span class="lang-ru"><strong>Камилло Бензо, граф Кавур («Мозг»):</strong> Премьер-министр Сардинского королевства, дипломат.</span></li>
+            <li><span class="lang-it"><strong>Vittorio Emanuele II (Il "Re"):</strong> Primo Re d'Italia.</span><span class="lang-ru"><strong>Виктор Эммануил II («Король»):</strong> Первый король Италии.</span></li>
+        </ul>
+        <p><span class="lang-it"><strong>Le tappe principali:</strong> 1848 (I guerra), 1859 (II guerra), 1860 (Mille), 17 marzo 1861 (proclamazione Regno, Torino capitale), 1866 (III guerra), 1870 (Presa di Roma, Breccia di Porta Pia, Roma capitale).</span><span class="lang-ru"><strong>Основные этапы:</strong> 1848 (I война), 1859 (II война), 1860 (Тысяча), 17 марта 1861 (провозглашение Королевства, столица Турин), 1866 (III война), 1870 (взятие Рима, прорыв у Порта Пиа, столица Рим).</span></p>
+        <p><span class="lang-it"><strong>Gli Stati pre-unitari:</strong> Regno di Sardegna, Regno Lombardo-Veneto, Granducato di Toscana, Stato della Chiesa, Regno delle Due Sicilie, Ducati di Parma, Modena, Lucca.</span><span class="lang-ru"><strong>Государства до объединения:</strong> Сардинское королевство, Ломбардо-Венецианское королевство, Великое герцогство Тосканское, Папская область, Королевство Обеих Сицилий, герцогства Парма, Модена, Лукка.</span></p>
+        <p><span class="lang-it"><strong>Simboli e Cultura:</strong> Goffredo Mameli (inno), Alessandro Manzoni (I promessi sposi, lingua unitaria), Giuseppe Verdi (Va, pensiero, acronimo VERDI).</span><span class="lang-ru"><strong>Символы и культура:</strong> Гоффредо Мамели (гимн), Алессандро Мандзони («Обрученные», единый язык), Джузеппе Верди («Va, pensiero», аббревиатура VERDI).</span></p>
+
+        <h3><span class="lang-it">Anni neri. Il Ventennio Fascista (1922-1943) e la Liberazione</span><span class="lang-ru">Черные годы. Двадцатилетие фашизма (1922-1943) и Освобождение</span></h3>
+               <div class="image-grid">
+            <div class="image-card"><img src="https://cdn.britannica.com/91/9891-050-DC25B5E5/Benito-Mussolini.jpg" alt="Mussolini" loading="lazy"><p><span class="lang-it">Mussolini</span><span class="lang-ru">Муссолини</span></p></div>
+            <div class="image-card"><img src="https://www.filodiritto.com/sites/default/files/styles/4_3_xs/public/2022-10/marcia.jpg?h=72c4cacb&itok=TYAduz9F" alt="La Marcia su Roma" loading="lazy"><p><span class="lang-it">La Marcia su Roma</span><span class="lang-ru">Поход на Рим</span></p></div>
+            <div class="image-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRxx0D6MISkuu_FdKoC2pxI2UIW401t_oBfQA&s" alt="Vittorio Emanuele III" loading="lazy"><p><span class="lang-it">Vittorio Emanuele III</span><span class="lang-ru">Виктор Эммануил III</span></p></div>
+        </div>
+        <div class="lang-block-it">
+            <p>Il termine "anni neri" definisce il drammatico ventennio della dittatura fascista, un periodo caratterizzato dalla soppressione delle libertà democratiche e dall'imposizione di un regime totalitario. La crisi sociale ed economica del primo dopoguerra e la paura della rivoluzione socialista favorirono l'ascesa di Benito Mussolini, fondatore dei Fasci di Combattimento. Attraverso l'uso della violenza squadrista contro sindacati e avversari politici, Mussolini riuscì a forzare la mano allo Stato liberale con la Marcia su Roma nell'ottobre del 1922, ottenendo dal re l'incarico di formare il governo. Tra il 1925 e il 1926, con l'emanazione delle cosiddette "leggi fascistissime", la democrazia fu definitivamente smantellata: vennero sciolti i partiti, abolita la libertà di stampa e istituito il Tribunale Speciale per la difesa dello Stato.</p>
+            <p>Una delle figure più nobili della resistenza morale a questa deriva fu Giacomo Matteotti, deputato socialista che ebbe il coraggio di denunciare alla Camera i brogli e le violenze fasciste, pagando con la vita il suo attaccamento alla verità. Durante gli anni neri, il regime cercò di inquadrare ogni momento della vita degli italiani, dall'infanzia con l'Opera Nazionale Balilla al tempo libero, promuovendo il culto del "Duce". La pagina più vergognosa di questo periodo fu scritta nel 1938 con l'emanazione delle leggi razziali, che discriminarono ed espulsero i cittadini ebrei dalla vita pubblica, in linea con l'alleanza fatale con la Germania nazista di Hitler. L'avventura fascista terminò con la tragedia della Seconda Guerra Mondiale; dopo il voto del Gran Consiglio del 25 luglio 1943 e l'arresto di Mussolini, l'Italia divenne teatro di una sanguinosa guerra civile e della lotta della Resistenza, guidata dai partigiani, che portò finalmente alla liberazione e alla nascita della Repubblica.</p>
+        </div>
+        <div class="lang-block-ru">
+            <p>Термин «черные годы» определяет драматическое двадцатилетие фашистской диктатуры — период, характеризующийся подавлением демократических свобод и установлением тоталитарного режима. Социально-экономический кризис после Первой мировой войны и страх перед социалистической революцией способствовали приходу к власти Бенито Муссолини, основателя «Итальянского союза борьбы» (Fasci di combattimento). Используя насилие отрядов сквадристов против профсоюзов и политических противников, Муссолини смог оказать давление на либеральное государство «Походом на Рим» в октябре 1922 года, получив от короля мандат на формирование правительства. В период между 1925 и 1926 годами с принятием так называемых «чрезвычайных фашистских законов» демократия была окончательно демонтирована: распущены партии, отменена свобода печати и учрежден Особый трибунал для защиты государства.</p>
+            <p>Одной из самых благородных фигур морального сопротивления этому сползанию был Джакомо Маттеотти, депутат-социалист, имевший мужество разоблачить в Палате депутатов фальсификации и насилие фашистов, заплатив жизнью за свою приверженность истине. В черные годы режим пытался регламентировать каждый момент жизни итальянцев, от детства в организации «Опера Национале Балилла» до досуга, насаждая культ «Дуче». Самая позорная страница этого периода была написана в 1938 году с принятием расовых законов, которые дискриминировали и исключили еврейских граждан из общественной жизни в соответствии с роковым союзом с гитлеровской нацистской Германией. Авантюра фашизма закончилась трагедией Второй мировой войны; после голосования Большого фашистского совета 25 июля 1943 года и ареста Муссолини Италия стала ареной кровопролитной гражданской войны и борьбы Сопротивления под руководством партизан, что в конечном итоге привело к освобождению и рождению Республики.</p>
+        </div>
+        <ul>
+            <li><span class="lang-it"><strong>Origini:</strong> "Fascismo" da "fascio". Fasci di combattimento 1919.</span><span class="lang-ru"><strong>Истоки:</strong> «Фашизм» от «fascio» (союз, связка). «Союзы борьбы» (Fasci di combattimento) 1919.</span></li>
+            <li><span class="lang-it"><strong>Marcia su Roma:</strong> Ottobre 1922, slogan "O Roma o morte". Re Vittorio Emanuele III affidò a Mussolini il governo.</span><span class="lang-ru"><strong>Поход на Рим:</strong> Октябрь 1922, лозунг «Рим или смерть». Король Виктор Эммануил III поручил Муссолини сформировать правительство.</span></li>
+            <li><span class="lang-it"><strong>Dittatura:</strong> Dal 3 gennaio 1925 (dopo il discorso seguito all'assassinio di Matteotti).</span><span class="lang-ru"><strong>Диктатура:</strong> С 3 января 1925 года (после речи, последовавшей за убийством Маттеотти).</span></li>
+            <li><span class="lang-it"><strong>Leggi Fascistissime:</strong> 1925-26 abolirono libertà democratiche.</span><span class="lang-ru"><strong>Чрезвычайные фашистские законы:</strong> 1925-26 гг. отменили демократические свободы.</span></li>
+            <li><span class="lang-it"><strong>Seconda Guerra:</strong> Italia con la Germania. 25 luglio 1943 sfiducia Mussolini, 8 settembre armistizio. Nord occupato (Repubblica di Salò).</span><span class="lang-ru"><strong>Вторая мировая война:</strong> Италия вместе с Германией. 25 июля 1943 года вотум недоверия Муссолини, 8 сентября перемирие. Север оккупирован (Республика Сало).</span></li>
+            <li><span class="lang-it"><strong>Resistenza:</strong> CLN (settembre 1943), partigiani, "Bella ciao". 25 aprile 1945 Liberazione.</span><span class="lang-ru"><strong>Сопротивление:</strong> Комитет национального освобождения (сентябрь 1943), партизаны, «Белла чао». 25 апреля 1945 Освобождение.</span></li>
+            <li><span class="lang-it"><strong>Sovrani:</strong> Vittorio Emanuele II, Umberto I, Vittorio Emanuele III, Umberto II (ultimo re, 1946).</span><span class="lang-ru"><strong>Монархи:</strong> Виктор Эммануил II, Умберто I, Виктор Эммануил III, Умберто II (последний король, 1946).</span></li>
+        </ul>
+    </section>
+
+    <!-- ========== CULTURA ========== -->
+    <section id="cultura">
+        <h2><i class="fas fa-palette"></i> <span class="lang-it">Cultura, Arte, Scienza, Musica, Cinema e Sport</span><span class="lang-ru">Культура, искусство, наука, музыка, кино и спорт</span></h2>
+        
+        <h3><span class="lang-it">Feste italiane</span><span class="lang-ru">Итальянские праздники</span></h3>
+        <p>
+            <span class="lang-it"><strong>1 gennaio — Capodanno</strong><br>Il primo giorno dell'anno, celebrato con cenoni e feste in piazza.</span>
+            <span class="lang-ru"><strong>1 января — Новый год</strong><br>Первый день года, отмечается обильными ужинами и уличными гуляньями.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>6 gennaio — Epifania</strong><br>La festa che "tutte le feste porta via", legata alla figura della Befana che porta doni ai bambini.</span>
+            <span class="lang-ru"><strong>6 января — Богоявление (Эпифания)</strong><br>Праздник, который «завершает все праздники», связан с фигурой Бефаны, приносящей подарки детям.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>Febbraio (data variabile) — Il Carnevale</strong><br>Periodo di feste e sfilate. A Venezia si celebra con maschere raffinate e costumi storici, mentre a Viareggio sfilano grandi carri allegorici di cartapesta che ironizzano su temi di attualità.</span>
+            <span class="lang-ru"><strong>Февраль (дата плавающая) — Карнавал</strong><br>Период празднеств и шествий. В Венеции отмечается изысканными масками и историческими костюмами, а в Виареджо проходят парады огромных аллегорических повозок из папье-маше, иронизирующих на актуальные темы.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>Marzo/Aprile (domenica variabile) — Pasqua</strong><br>Festa religiosa che celebra la Resurrezione, vissuta con solenni processioni e pranzi familiari.</span>
+            <span class="lang-ru"><strong>Март/Апрель (воскресенье, дата плавающая) — Пасха</strong><br>Религиозный праздник, отмечающий Воскресение Христово, проходит с торжественными процессиями и семейными обедами.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>Lunedì dopo Pasqua — Pasquetta (Lunedì dell'Angelo)</strong><br>Giorno dedicato tradizionalmente alle scampagnate, ai picnic e alle gite fuori porta con gli amici.</span>
+            <span class="lang-ru"><strong>Понедельник после Пасхи — Паскетта (Ангельский понедельник)</strong><br>День, традиционно посвященный выездам на природу, пикникам и загородным прогулкам с друзьями.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>25 aprile — Festa della Liberazione</strong><br>Anniversario della liberazione dell'Italia dal nazifascismo (1945), simbolo della Resistenza e della libertà.</span>
+            <span class="lang-ru"><strong>25 апреля — День освобождения</strong><br>Годовщина освобождения Италии от нацизма и фашизма (1945), символ Сопротивления и свободы.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>1 maggio — Festa del Lavoro</strong><br>Giornata dedicata ai diritti dei lavoratori, celebrata con manifestazioni sindacali e grandi concerti gratuiti.</span>
+            <span class="lang-ru"><strong>1 мая — Праздник труда</strong><br>День, посвященный правам трудящихся, отмечается профсоюзными демонстрациями и большими бесплатными концертами.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>2 giugno — Festa della Repubblica</strong><br>Referendum del 1946 che sancì la nascita della Repubblica Italiana. A Roma si svolge la tradizionale parata militare ai Fori Imperiali.</span>
+            <span class="lang-ru"><strong>2 июня — День Республики</strong><br>Референдум 1946 года, утвердивший рождение Итальянской Республики. В Риме проходит традиционный военный парад на Императорских форумах.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>2 luglio e 16 agosto — Il Palio di Siena</strong><br>Celebre corsa di cavalli di origine medievale tra le contrade della città, che si svolge nella splendida cornice di Piazza del Campo.</span>
+            <span class="lang-ru"><strong>2 июля и 16 августа — Палио ди Сиена</strong><br>Знаменитые скачки средневекового происхождения между районами города, проходящая в великолепных декорациях Пьяцца дель Кампо.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>15 agosto — Ferragosto</strong><br>Festa dedicata al riposo e alle vacanze estive, che vede le città svuotarsi per le gite al mare o in montagna.</span>
+            <span class="lang-ru"><strong>15 августа — Феррагосто</strong><br>Праздник, посвященный отдыху и летним каникулам, когда города пустеют из-за поездок на море или в горы.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>1 novembre — Ognissanti</strong><br>Giorno dedicato alla memoria dei santi, seguito il 2 novembre dalla commemorazione dei defunti.</span>
+            <span class="lang-ru"><strong>1 ноября — День всех святых</strong><br>День памяти святых, за которым 2 ноября следует поминовение усопших.</span>
+        </p>
+        <p>
+            
+            <span class="lang-it"><strong>25 dicembre — Natale</strong><br>Natività di Gesù, la festa più sentita dell'anno che riunisce tutte le famiglie italiane.</span>
+            <span class="lang-ru"><strong>25 декабря — Рождество</strong><br>Рождество Иисуса Христа, самый важный праздник года, объединяющий все итальянские семьи.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>26 dicembre — Santo Stefano</strong><br>Festa dedicata alla visita dei parenti e alla prosecuzione delle celebrazioni natalizie.</span>
+            <span class="lang-ru"><strong>26 декабря — День Святого Стефана</strong><br>Праздник, посвященный посещению родственников и продолжению рождественских торжеств.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>Febbraio (data variabile) — Festival della canzone italiana di Sanremo</strong><br>È l'evento mediatico più importante dell'anno. Si svolge al Teatro Ariston di Sanremo e vede in gara i più famosi cantanti italiani. Nato nel 1951, il festival ha lanciato successi mondiali e riflette l'evoluzione del gusto musicale e del costume della società italiana.</span>
+            <span class="lang-ru"><strong>Февраль (дата плавающая) — Фестиваль итальянской песни в Сан-Ремо</strong><br>Это самое важное медиасобытие года. Проходит в театре Аристон в Сан-Ремо, в нем участвуют самые известные итальянские певцы. Фестиваль, основанный в 1951 году, подарил миру множество хитов и отражает эволюцию музыкальных вкусов и обычаев итальянского общества.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>Maggio/Giugno — Maggio Musicale Fiorentino</strong><br>Uno dei più antichi e prestigiosi festival di musica lirica e sinfonica in Europa. Fondato nel 1933, attira a Firenze direttori d'orchestra, registi e artisti di fama internazionale per una stagione di opere, concerti e balletti.</span>
+            <span class="lang-ru"><strong>Май/Июнь — Флорентийский музыкальный май</strong><br>Один из старейших и самых престижных фестивалей оперной и симфонической музыки в Европе. Основанный в 1933 году, он привлекает во Флоренцию дирижеров, режиссеров и артистов мирового уровня на сезон опер, концертов и балетов.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>Giugno/Luglio — Festival dei Due Mondi di Spoleto</strong><br>Fondata nel 1958 dal compositore Gian Carlo Menotti, questa manifestazione internazionale unisce musica, opera, danza e teatro. Si chiama "dei Due Mondi" perché inizialmente voleva mettere a confronto la cultura europea e quella americana.</span>
+            <span class="lang-ru"><strong>Июнь/Июль — Фестиваль двух миров в Сполето</strong><br>Основанный в 1958 году композитором Джан Карло Менотти, этот международный фестиваль объединяет музыку, оперу, танец и театр. Он называется «Двух миров», потому что изначально задумывался для сопоставления европейской и американской культур.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>Agosto/Settembre — Mostra Internazionale d'Arte Cinematografica di Venezia</strong><br>È il festival del cinema più antico del mondo, fondato nel 1932. Si svolge al Lido di Venezia e assegna il prestigioso "Leone d'Oro" al miglior film. È un momento di grande mondanità che attira star del cinema mondiale e intellettuali.</span>
+            <span class="lang-ru"><strong>Август/Сентябрь — Венецианский международный кинофестиваль</strong><br>Это старейший кинофестиваль в мире, основанный в 1932 году. Проходит на острове Лидо ди Венеция и присуждает престижного «Золотого льва» лучшему фильму. Это событие с большим количеством светских мероприятий, привлекающее звезд мирового кино и интеллектуалов.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>Ottobre — Eurochocolate (Perugia)</strong><br>Un festival moderno dedicato interamente al cioccolato, che attira migliaia di turisti a Perugia. La città si riempie di stand, sculture di cioccolato e degustazioni, celebrando l'antica tradizione dolciaria umbra.</span>
+            <span class="lang-ru"><strong>Октябрь — Eurochocolate (Перуджа)</strong><br>Современный фестиваль, целиком посвященный шоколаду, привлекающий тысячи туристов в Перуджу. Город наполняется стендами, скульптурами из шоколада и дегустациями, прославляя древние умбрийские традиции кондитерского искусства.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>Novembre — Lucca Comics & Games</strong><br>Il più importante festival europeo dedicato al fumetto, all'animazione e ai giochi. Durante i giorni della fiera, la città medievale di Lucca viene invasa dai "cosplayer" e dagli appassionati, trasformandosi in un enorme set cinematografico a cielo aperto.</span>
+            <span class="lang-ru"><strong>Ноябрь — Lucca Comics & Games</strong><br>Самый важный европейский фестиваль, посвященный комиксам, анимации и играм. В дни выставки средневековый город Лукка заполняется косплеерами и энтузиастами, превращаясь в огромную киносъемочную площадку под открытым небом.</span>
+        </p>
+
+               <h3><span class="lang-it">Monumenti (Città d'Arte)</span><span class="lang-ru">Памятники (Города искусств)</span></h3>
+        
+        <p><span class="lang-it"><strong>Monumenti del Nord Italia:</strong></span><span class="lang-ru"><strong>Памятники Северной Италии:</strong></span></p>
+        <div class="image-grid">
+            <div class="image-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d8/Mole_Antonelliana_02.jpg/640px-Mole_Antonelliana_02.jpg" alt="Mole Antonelliana" loading="lazy">
+                <p><span class="lang-it">Mole Antonelliana</span><span class="lang-ru">Моле Антонеллиана</span></p>
+                <div class="caption"><span class="lang-it">Torino</span><span class="lang-ru">Турин</span></div>
+            </div>
+            <div class="image-card">
+                <img src="https://avatars.mds.yandex.net/get-altay/13925334/2a00000192b936b04f0afd3629bd6b835805/XXL_height" alt="Duomo di Milano" loading="lazy">
+                <p><span class="lang-it">Duomo di Milano</span><span class="lang-ru">Миланский собор</span></p>
+                <div class="caption"><span class="lang-it">Milano</span><span class="lang-ru">Милан</span></div>
+            </div>
+            <div class="image-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c9/St_Mark_S_Basilica_%28212868627%29.jpeg/640px-St_Mark_S_Basilica_%28212868627%29.jpeg" alt="Basilica San Marco" loading="lazy">
+                <p><span class="lang-it">Basilica San Marco</span><span class="lang-ru">Собор Святого Марка</span></p>
+                <div class="caption"><span class="lang-it">Venezia</span><span class="lang-ru">Венеция</span></div>
+            </div>
+            <div class="image-card">
+                <img src="https://avatars.mds.yandex.net/get-altay/2767250/2a0000017121cbce0e6aab2c0d6d96f6733c/L_height" alt="Arena di Verona" loading="lazy">
+                <p><span class="lang-it">Arena di Verona</span><span class="lang-ru">Арена ди Верона</span></p>
+                <div class="caption"><span class="lang-it">Verona</span><span class="lang-ru">Верона</span></div>
+            </div>
+        </div>
+        <ul>
+            <li><span class="lang-it"><strong>Torino:</strong> Mole Antonelliana, Palazzi Reali.</span><span class="lang-ru"><strong>Турин:</strong> Моле Антонеллиана, Королевские дворцы.</span></li>
+            <li><span class="lang-it"><strong>Milano:</strong> Duomo, Castello Sforzesco.</span><span class="lang-ru"><strong>Милан:</strong> Дуомо, Замок Сфорца.</span></li>
+            <li><span class="lang-it"><strong>Venezia:</strong> Basilica San Marco, Palazzo Ducale.</span><span class="lang-ru"><strong>Венеция:</strong> Собор Святого Марка, Дворец дожей.</span></li>
+            <li><span class="lang-it"><strong>Verona:</strong> Arena di Verona.</span><span class="lang-ru"><strong>Верона:</strong> Арена ди Верона.</span></li>
+        </ul>
+
+        <p><span class="lang-it"><strong>Monumenti del Centro Italia:</strong></span><span class="lang-ru"><strong>Памятники Центральной Италии:</strong></span></p>
+        <div class="image-grid">
+            <div class="image-card"><img src="https://i.pinimg.com/736x/65/bb/f9/65bbf975250200facf759aefdf4d4c55.jpg" alt="Cupola" loading="lazy"><p><span class="lang-it">La Cattedrale di Santa Maria del Fiore</span><span class="lang-ru">Собор Санта-Мария-дель-Фьоре</span></p><div class="caption"><span class="lang-it">Firenze</span><span class="lang-ru">Флоренция</span></div></div>
+            <div class="image-card"><img src="https://www.arteemusei.com/upload/blog/1750409082_TorrediPisa.jpg" alt="Torre di Pisa" loading="lazy"><p><span class="lang-it">Torre di Pisa</span><span class="lang-ru">Пизанская башня</span></p><div class="caption"><span class="lang-it">Pisa</span><span class="lang-ru">Пиза</span></div></div>
+           <div class="image-card"><img src="https://www.visitsiena.it/wp-content/uploads/elementor/thumbs/14-sett-piazza-del-campo-rbht578rtx83nuwszqb4cwfp5p4mryfuk2ym6a6idk.jpg" alt="Piazza del Campo" loading="lazy"><p><span class="lang-it">Piazza del Campo</span><span class="lang-ru">Пьяцца дель Кампо</span></p><div class="caption"><span class="lang-it">Siena</span><span class="lang-ru">Сиена</span></div></div>
+        </div>
+        <ul>
+            <li><span class="lang-it"><strong>Firenze:</strong> Cupola del Brunelleschi, Palazzo Vecchio, Uffizi.</span><span class="lang-ru"><strong>Флоренция:</strong> Купол Брунеллески, Палаццо Веккьо, Уффици.</span></li>
+            <li><span class="lang-it"><strong>Pisa:</strong> Piazza dei Miracoli (Torre, Duomo, Battistero).</span><span class="lang-ru"><strong>Пиза:</strong> Площадь Чудес (Башня, Дуомо, Баптистерий).</span></li>
+            <li><span class="lang-it"><strong>Siena:</strong> Piazza del Campo, Palazzo Pubblico, Torre del Mangia.</span><span class="lang-ru"><strong>Сиена:</strong> Пьяцца дель Кампо, Палаццо Пубблико, Торре дель Манджа.</span></li>
+            <li><span class="lang-it"><strong>Assisi:</strong> Basilica di San Francesco.</span><span class="lang-ru"><strong>Ассизи:</strong> Базилика Святого Франциска.</span></li>
+        </ul>
+
+        <p><span class="lang-it"><strong>Roma: La "Città Eterna":</strong></span><span class="lang-ru"><strong>Рим: «Вечный город»:</strong></span></p>
+        <div class="image-grid">
+           <div class="image-card"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/de/Colosseo_2020.jpg/1280px-Colosseo_2020.jpg" alt="Colosseo" loading="lazy"><p><span class="lang-it">Colosseo</span><span class="lang-ru">Колизей</span></p></div>
+            <div class="image-card"><img src="https://upload.wikimedia.org/wikipedia/commons/0/06/Rome_Pantheon_front.jpg" alt="Pantheon" loading="lazy"><p><span class="lang-it">Pantheon</span><span class="lang-ru">Пантеон</span></p></div>
+        </div>
+        <p><span class="lang-it">Oltre a Colosseo e Pantheon: Fontana di Trevi, Piazza di Spagna, Castel Sant'Angelo, Circo Massimo.</span><span class="lang-ru">Помимо Колизея и Пантеона: Фонтан Треви, Испанская лестница, Замок Святого Ангела, Большой цирк.</span></p>
+
+              <p><span class="lang-it"><strong>Monumenti del Sud e delle Isole:</strong></span><span class="lang-ru"><strong>Памятники Юга и островов:</strong></span></p>
+        <div class="image-grid">
+            <div class="image-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/3/38/Napoli_Castel_Nuovo_Maschio_Angioino%2C_a_seat_of_medieval_kings_of_Naples_and_Aragon_2013-05-16_14-05-42.jpg" alt="Maschio Angioino" loading="lazy">
+                <p><span class="lang-it">Maschio Angioino</span><span class="lang-ru">Мазкьо Анджоино</span></p>
+                <div class="caption"><span class="lang-it">Napoli</span><span class="lang-ru">Неаполь</span></div>
+            </div>
+            <div class="image-card">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSa3CYMSl2KJTX-XrK6gU2neRNFkicHyBST0A&s" alt="Reggia di Caserta" loading="lazy">
+                <p><span class="lang-it">Reggia di Caserta</span><span class="lang-ru">Королевский дворец в Казерте</span></p>
+                <div class="caption"><span class="lang-it">Caserta</span><span class="lang-ru">Казерта</span></div>
+            </div>
+            <div class="image-card">
+                <img src="https://www.sicilia.info/wp-content/uploads/sites/91/palermo-cattedrale-sicilia.jpg" alt="Cattedrale di Palermo" loading="lazy">
+                <p><span class="lang-it">Cattedrale di Palermo</span><span class="lang-ru">Собор Палермо</span></p>
+                <div class="caption"><span class="lang-it">Palermo</span><span class="lang-ru">Палермо</span></div>
+            </div>
+        </div>
+        <ul>
+            <li><span class="lang-it"><strong>Napoli:</strong> Maschio Angioino, Palazzo Reale.</span><span class="lang-ru"><strong>Неаполь:</strong> Мазкьо Анджоино, Королевский дворец.</span></li>
+            <li><span class="lang-it"><strong>Caserta:</strong> Reggia di Caserta (Versailles italiana).</span><span class="lang-ru"><strong>Казерта:</strong> Королевский дворец в Казерте (итальянский Версаль).</span></li>
+            <li><span class="lang-it"><strong>Palermo:</strong> Cattedrale, Palazzo dei Normanni.</span><span class="lang-ru"><strong>Палермо:</strong> Собор, Палаццо дей Норманни (Норманнский дворец).</span></li>
+            <li><span class="lang-it"><strong>Agrigento:</strong> Valle dei Templi (Tempio della Concordia).</span><span class="lang-ru"><strong>Агридженто:</strong> Долина Храмов (Храм Согласия).</span></li>
+        </ul>
+        <p><span class="lang-it"><strong>Monumenti legati alle Istituzioni:</strong> Altare della Patria (Roma), Palazzo del Quirinale.</span><span class="lang-ru"><strong>Памятники, связанные с институциями:</strong> Алтарь Отечества (Рим), Квиринальский дворец.</span></p>
+        <p><span class="lang-it">L'Italia possiede circa il 50% del patrimonio artistico mondiale, con oltre 2.500 anni di storia.</span><span class="lang-ru">Италия обладает около 50% мирового художественного наследия, насчитывающего более 2500 лет истории.</span></p>
+
+        <h3><span class="lang-it">I PONTI STORICI D'ITALIA</span><span class="lang-ru">ИСТОРИЧЕСКИЕ МОСТЫ ИТАЛИИ</span></h3>
+        <p>
+            <span class="lang-it"><strong>Ponte Fabricio (Roma)</strong><br>Costruito nel 62 a.C., è il ponte più antico di Roma ancora conservato nella sua struttura originale. Collega l'Isola Tiberina alla riva sinistra del Tevere. È noto anche come "Ponte dei Quattro Capi" per le erme quadrifronti che decorano i suoi parapetti.</span>
+            <span class="lang-ru"><strong>Мост Фабричио (Рим)</strong><br>Построен в 62 г. до н.э., это самый древний мост Рима, сохранившийся в своей первоначальной структуре. Соединяет Тиберину с левым берегом Тибра. Также известен как «Мост Четырех голов» из-за четырехликих герм, украшающих его парапеты.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>Ponte Sant'Angelo (Roma)</strong><br>Inaugurato nel 134 d.C. dall'imperatore Adriano come via d'accesso al suo Mausoleo (oggi Castel Sant'Angelo). È considerato uno dei ponti più belli del mondo, specialmente per le dieci statue di angeli scolpite dalla scuola di Gian Lorenzo Bernini che lo decorano, aggiunte in epoca barocca.</span>
+            <span class="lang-ru"><strong>Мост Сант-Анджело (Рим)</strong><br>Открыт в 134 г. н.э. императором Адрианом как подъездной путь к его мавзолею (сегодня Замок Святого Ангела). Считается одним из красивейших мостов мира, особенно благодаря десяти статуям ангелов работы школы Джан Лоренцо Бернини, добавленным в эпоху барокко.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>Ponte Milvio (Roma)</strong><br>Situato lungo la via Flaminia, è storicamente celebre per la battaglia del 312 d.C. tra Costantino e Massenzio. In epoca moderna è diventato un simbolo per i giovani romani grazie alla tradizione dei "lucchetti dell'amore".</span>
+            <span class="lang-ru"><strong>Мост Мильвио (Рим)</strong><br>Расположен вдоль Фламиниевой дороги, исторически знаменит битвой 312 г. н.э. между Константином и Максенцием. В современную эпоху стал символом для римской молодежи благодаря традиции «замочков любви».</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>Ponte Vecchio (Firenze)</strong><br>Simbolo della città di Firenze, è l'unico ponte della città risparmiato dai bombardamenti della Seconda Guerra Mondiale. È celebre per le sue botteghe di orafi e per il Corridoio Vasariano che lo sovrasta, costruito per permettere ai Medici di spostarsi in sicurezza tra Palazzo Vecchio e Palazzo Pitti.</span>
+            <span class="lang-ru"><strong>Понте Веккьо (Флоренция)</strong><br>Символ города Флоренции, единственный мост города, уцелевший после бомбардировок Второй мировой войны. Знаменит своими мастерскими ювелиров и проходящим над ним Вазариевым коридором, построенным, чтобы позволить Медичи безопасно перемещаться между Палаццо Веккьо и Палаццо Питти.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>Ponte di Rialto (Venezia)</strong><br>Il più antico e famoso dei quattro ponti che attraversano il Canal Grande. Costruito alla fine del XVI secolo da Antonio da Ponte, è un capolavoro di architettura rinascimentale con le sue caratteristiche arcate occupate da botteghe.</span>
+            <span class="lang-ru"><strong>Мост Риальто (Венеция)</strong><br>Самый старый и знаменитый из четырех мостов через Гранд-канал. Построенный в конце XVI века Антонио да Понте, это шедевр ренессансной архитектуры с характерными аркадами, занятыми магазинчиками.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>Ponte dei Sospiri (Venezia)</strong><br>Un piccolo ponte barocco che collega il Palazzo Ducale alle Prigioni Nuove. Il suo nome suggestivo deriva dalla leggenda secondo cui i prigionieri, attraversandolo, sospirassero guardando per l'ultima volta la laguna prima di essere rinchiusi.</span>
+            <span class="lang-ru"><strong>Мост Вздохов (Венеция)</strong><br>Небольшой барочный мост, соединяющий Дворец дожей с Новой тюрьмой. Его выразительное название происходит от легенды, согласно которой заключенные, проходя по нему, вздыхали, в последний раз глядя на лагуну перед заточением.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>Ponte di Tiberio (Rimini)</strong><br>Iniziato da Augusto e terminato da Tiberio nel 21 d.C., segna l'inizio della Via Emilia. È un esempio perfetto di solidità romana: nonostante i duemila anni e i tentativi di distruzione durante le guerre, è ancora perfettamente funzionante e aperto al traffico.</span>
+            <span class="lang-ru"><strong>Мост Тиберия (Римини)</strong><br>Начатый Августом и законченный Тиберием в 21 г. н.э., отмечает начало Эмилиевой дороги. Это совершенный пример римской прочности: несмотря на две тысячи лет и попытки разрушения во время войн, он все еще полностью функционирует и открыт для движения.</span>
+        </p>
+
+        <h3><span class="lang-it">I GRANDI NAVIGATORI ED ESPLORATORI ITALIANI</span><span class="lang-ru">ВЕЛИКИЕ ИТАЛЬЯНСКИЕ МОРЕПЛАВАТЕЛИ И ИССЛЕДОВАТЕЛИ</span></h3>
+        <p>
+            <span class="lang-it"><strong>Cristoforo Colombo</strong><br><strong>Origine:</strong> Genova.<br><strong>Anno della scoperta:</strong> 1492.<br><strong>Cosa aprì/scoprì:</strong> Al servizio della Spagna, con le sue tre caravelle (Nina, Pinta e Santa Maria) attraversò l'Oceano Atlantico nel tentativo di raggiungere le Indie da Occidente. Approdò sull'isola di San Salvador, convinto di essere arrivato in Asia. La sua impresa segna convenzionalmente l'inizio dell'Età Moderna e aprì la strada alla colonizzazione europea del Nuovo Mondo.</span>
+            <span class="lang-ru"><strong>Христофор Колумб</strong><br><strong>Происхождение:</strong> Генуя.<br><strong>Год открытия:</strong> 1492.<br><strong>Что открыл:</strong> На службе Испании на трех каравеллах (Нинья, Пинта и Санта-Мария) пересек Атлантический океан, пытаясь достичь Индии западным путем. Высадился на острове Сан-Сальвадор, будучи уверенным, что прибыл в Азию. Его предприятие условно считается началом Нового времени и открыло путь к европейской колонизации Нового Света.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>Amerigo Vespucci</strong><br><strong>Origine:</strong> Firenze.<br><strong>Anni delle esplorazioni:</strong> 1497–1504.<br><strong>Cosa aprì/scoprì:</strong> Fu il primo a comprendere che le terre scoperte da Colombo non facevano parte dell'Asia, ma costituivano un continente fino ad allora sconosciuto agli europei, che egli chiamò "Mundus Novus". Per questo motivo, nel 1507, il cartografo Waldseemüller diede alle nuove terre il nome di "America", in onore del navigatore fiorentino.</span>
+            <span class="lang-ru"><strong>Америго Веспуччи</strong><br><strong>Происхождение:</strong> Флоренция.<br><strong>Годы экспедиций:</strong> 1497–1504.<br><strong>Что открыл:</strong> Первым понял, что земли, открытые Колумбом, являются не частью Азии, а новым континентом, неизвестным европейцам, который он назвал «Новый Свет» (Mundus Novus). В связи с этим в 1507 году картограф Вальдземюллер назвал новые земли «Америкой» в честь флорентийского мореплавателя.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>Giovanni Caboto</strong><br><strong>Origine:</strong> Gaeta (cittadino veneziano).<br><strong>Anno della scoperta:</strong> 1497.<br><strong>Cosa aprì/scoprì:</strong> Al servizio della corona inglese, guidò la spedizione che portò alla scoperta delle coste dell'America del Nord (Terranova e Labrador). Il suo viaggio fu fondamentale per le future rivendicazioni britanniche nel continente nordamericano.</span>
+            <span class="lang-ru"><strong>Джон Кабот (Джованни Кабото)</strong><br><strong>Происхождение:</strong> Гаэта (венецианский гражданин).<br><strong>Год открытия:</strong> 1497.<br><strong>Что открыл:</strong> На службе английской короны возглавил экспедицию, открывшую побережье Северной Америки (Ньюфаундленд и Лабрадор). Его путешествие стало основой для будущих британских притязаний на североамериканском континенте.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>Marco Polo</strong><br><strong>Origine:</strong> Venezia.<br><strong>Periodo del viaggio:</strong> 1271–1295.<br><strong>Cosa aprì/scoprì:</strong> Pur appartenendo all'epoca medievale, è considerato il precursore di tutti i grandi esploratori. Percorse la Via della Seta fino a raggiungere la Cina (il Catai), dove visse per molti anni alla corte di Kublai Khan. Il suo libro di memorie, Il Milione, descrisse per la prima volta agli europei le meraviglie e le ricchezze dell'Oriente, stimolando la curiosità e il desiderio di esplorazione dei secoli successivi.</span>
+            <span class="lang-ru"><strong>Марко Поло</strong><br><strong>Происхождение:</strong> Венеция.<br><strong>Период путешествия:</strong> 1271–1295.<br><strong>Что открыл:</strong> Хотя он принадлежит средневековой эпохе, считается предшественником всех великих исследователей. Прошел по Шелковому пути до Китая (Катая), где прожил много лет при дворе Хубилай-хана. Его книга воспоминаний, «Книга о разнообразии мира» (Il Milione), впервые описала европейцам чудеса и богатства Востока, стимулируя любопытство и стремление к исследованиям в последующие века.</span>
+        </p>
+        <p>
+            <span class="lang-it"><strong>Giovanni da Verrazzano</strong><br><strong>Origine:</strong> Val di Greve, Toscana.<br><strong>Anno della scoperta:</strong> 1524.<br><strong>Cosa aprì/scoprì:</strong> Al servizio della Francia, fu il primo europeo a esplorare la costa atlantica degli attuali Stati Uniti e del Canada, entrando nella baia di New York. A lui è dedicato uno dei ponti più famosi della città americana.</span>
+            <span class="lang-ru"><strong>Джованни да Верраццано</strong><br><strong>Происхождение:</strong> Валь-ди-Греве, Тоскана.<br><strong>Год открытия:</strong> 1524.<br><strong>Что открыл:</strong> На службе Франции первым из европейцев исследовал атлантическое побережье современных США и Канады, войдя в бухту Нью-Йорка. В его честь назван один из самых известных мостов этого американского города.</span>
+        </p>
+
+        <h3><span class="lang-it">Letteratura italiana</span><span class="lang-ru">Итальянская литература </span></h3>
+        <p><span class="lang-it"><strong>1) Le Origini e il Trecento (Il Medioevo):</strong> Tre Corone: Dante, Petrarca, Boccaccio.</span><span class="lang-ru"><strong>1) Средневековье:</strong> Три короны: Данте, Петрарка, Боккаччо.</span></p>
+        <p><span class="lang-it"><strong>2) Il Rinascimento (Cinquecento):</strong> Ariosto, Machiavelli, Tasso.</span><span class="lang-ru"><strong>2) Возрождение (XVI):</strong> Ариосто, Макиавелли, Тассо.</span></p>
+        <p><span class="lang-it"><strong>3) Il Seicento e Settecento:</strong> Galileo (volgare), Goldoni (commedie).</span><span class="lang-ru"><strong>3)(XVII-XVIII вв.):</strong> Галилей (писал на народном языке), Гольдони (комедии).</span></p>
+        <p><span class="lang-it"><strong>4) L'Ottocento:</strong> Manzoni (I promessi sposi), Leopardi (Canti), Carducci (Nobel 1906).</span><span class="lang-ru"><strong>4) XIX:</strong> Мандзони («Обрученные»), Леопарди («Канты»), Кардуччи (Нобелевская премия 1906).</span></p>
+
+          <h3><span class="lang-it">ARTE ITALIANA</span><span class="lang-ru">ИТАЛЬЯНСКОЕ ИСКУССТВО</span></h3>
+        <p><span class="lang-it">L'Italia ospita circa il <strong>50% del patrimonio artistico mondiale</strong>, con oltre 2.500 anni di storia che hanno plasmato la cultura dell'Occidente.</span><span class="lang-ru">В Италии находится около <strong>50% мирового художественного наследия</strong>, насчитывающего более 2500 лет истории, сформировавшей культуру Запада.</span></p>
+
+        <h3><span class="lang-it">Il Medioevo e le Origini dell'Arte Italiana</span><span class="lang-ru">Средневековье и истоки итальянского искусства</span></h3>
+        <div class="image-grid">
+            <div class="image-card">
+                <img src="https://levelvan.ru/upload/media/n-1001427648744-9805.jpg" alt="Giotto" loading="lazy">
+                <p><span class="lang-it">Giotto di Bondone</span><span class="lang-ru">Джотто ди Бондоне</span></p>
+                <div class="caption"><span class="lang-it">Cappella degli Scrovegni</span><span class="lang-ru">Капелла Скровеньи</span></div>
+            </div>
+            <div class="image-card">
+                <img src="https://www.datocms-assets.com/103094/1689259323-1506325493023804-4.png?auto=format%2Ccompress&h=550&w=1920" loading="lazy">
+                <p><span class="lang-it">Cimabue</span><span class="lang-ru">Чимабуэ</span></p>
+                <div class="caption"><span class="lang-it">Maestà</span><span class="lang-ru">Мадонна с младенцем</span></div>
+            </div>
+            <div class="image-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/4/4f/Maest_001_duccio_siena_duomo.jpg" alt="Duccio" loading="lazy">
+                <p><span class="lang-it">Duccio di Buoninsegna</span><span class="lang-ru">Дуччо ди Буонинсенья</span></p>
+                <div class="caption"><span class="lang-it">Maestà</span><span class="lang-ru">Маэста</span></div>
+            </div>
+        </div>
+        <ul>
+            <li><span class="lang-it"><strong>Giotto:</strong> Il rivoluzionario che ha introdotto il realismo e la prospettiva, rompendo con la tradizione bizantina. Celebre per gli affreschi della <em>Cappella degli Scrovegni</em> a Padova e della Basilica di Assisi.</span><span class="lang-ru"><strong>Джотто:</strong> Революционер, который ввел реализм и перспективу, порвав с византийской традицией. Знаменит фресками <em>Капеллы Скровеньи</em> в Падуе и Базилики в Ассизи.</span></li>
+            <li><span class="lang-it"><strong>Cimabue:</strong> Considerato l'ultimo grande pittore italiano nella tradizione bizantina e maestro di Giotto.</span><span class="lang-ru"><strong>Чимабуэ:</strong> Считается последним великим итальянским художником в византийской традиции и учителем Джотто.</span></li>
+            <li><span class="lang-it"><strong>Duccio:</strong> Fondatore della scuola senese, unì la tradizione bizantina con nuove tendenze gotiche.</span><span class="lang-ru"><strong>Дуччо:</strong> Основатель сиенской школы, соединил византийскую традицию с новыми готическими веяниями.</span></li>
+        </ul>
+
+        <h3><span class="lang-it">Il Rinascimento (Il periodo d'oro)</span><span class="lang-ru">Возрождение (Золотой период)</span></h3>
+        <p><span class="lang-it">Sostenuto dal mecenatismo di famiglie come i <strong>Medici</strong> a Firenze, il Rinascimento porta alla ribalta i geni assoluti dell'arte.</span><span class="lang-ru">Поддерживаемое меценатством таких семей, как <strong>Медичи</strong> во Флоренции, Возрождение выдвинуло на первый план абсолютных гениев искусства.</span></p>
+        <div class="image-grid">
+            <div class="image-card">
+                <img src="https://s0.rbk.ru/v6_top_pics/media/img/1/04/346953874045041.jpeg" alt="Mona Lisa" loading="lazy">
+                <p><span class="lang-it">Leonardo da Vinci</span><span class="lang-ru">Леонардо да Винчи</span></p>
+                <div class="caption"><span class="lang-it">La Gioconda</span><span class="lang-ru">Джоконда</span></div>
+            </div>
+            <div class="image-card">
+                <img src="https://www.gessostar.ru/i/01tajna-davida-mikelandzhelo.jpg" alt="David" loading="lazy">
+                <p><span class="lang-it">Michelangelo</span><span class="lang-ru">Микеланджело</span></p>
+                <div class="caption"><span class="lang-it">David</span><span class="lang-ru">Давид</span></div>
+            </div>
+            <div class="image-card">
+                <img src="https://avatars.mds.yandex.net/i?id=dfe2f78935d0aa9d5f7a2c872b9ac80b_l-5204637-images-thumbs&n=13" alt="Raffaello" loading="lazy">
+                <p><span class="lang-it">Raffaello Sanzio</span><span class="lang-ru">Рафаэль Санти</span></p>
+                <div class="caption"><span class="lang-it">Madonna del Cardellino</span><span class="lang-ru">Мадонна со щеглом</span></div>
+            </div>
+            <div class="image-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/1280px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg" alt="Botticelli" loading="lazy">
+                <p><span class="lang-it">Sandro Botticelli</span><span class="lang-ru">Сандро Боттичелли</span></p>
+                <div class="caption"><span class="lang-it">Nascita di Venere</span><span class="lang-ru">Рождение Венеры</span></div>
+            </div>
+        </div>
+        <ul>
+            <li><span class="lang-it"><strong>Leonardo da Vinci:</strong> Il genio universale, pittore (<em>La Gioconda</em>, <em>L'Ultima Cena</em>), scienziato e inventore.</span><span class="lang-ru"><strong>Леонардо да Винчи:</strong> Универсальный гений, художник (<em>Джоконда</em>, <em>Тайная вечеря</em>), ученый и изобретатель.</span></li>
+            <li><span class="lang-it"><strong>Michelangelo Buonarroti:</strong> Scultore (<em>David</em>, <em>Pietà</em>), pittore (<em>Cappella Sistina</em>) e architetto.</span><span class="lang-ru"><strong>Микеланджело Буонарроти:</strong> Скульптор (<em>Давид</em>, <em>Пьета</em>), художник (<em>Сикстинская капелла</em>) и архитектор.</span></li>
+            <li><span class="lang-it"><strong>Raffaello Sanzio:</strong> Noto per l'armonia delle forme (<em>La Scuola di Atene</em> in Vaticano) e le sue Madonne.</span><span class="lang-ru"><strong>Рафаэль Санти:</strong> Известен гармонией форм (<em>Афинская школа</em> в Ватикане) и своими Мадоннами.</span></li>
+            <li><span class="lang-it"><strong>Sandro Botticelli:</strong> L'artista della bellezza ideale (<em>La Nascita di Venere</em> e <em>La Primavera</em> agli Uffizi).</span><span class="lang-ru"><strong>Сандро Боттичелли:</strong> Художник идеальной красоты (<em>Рождение Венеры</em> и <em>Весна</em> в Уффици).</span></li>
+        </ul>
+            <li><span class="lang-it"><strong>Leonardo da Vinci:</strong> Il genio universale, pittore (<em>La Gioconda</em>, <em>L'Ultima Cena</em>), scienziato e inventore.</span><span class="lang-ru"><strong>Леонардо да Винчи:</strong> Универсальный гений, художник (<em>Джоконда</em>, <em>Тайная вечеря</em>), ученый и изобретатель.</span></li>
+            <li><span class="lang-it"><strong>Michelangelo Buonarroti:</strong> Scultore (<em>David</em>, <em>Pietà</em>), pittore (<em>Cappella Sistina</em>) e architetto.</span><span class="lang-ru"><strong>Микеланджело Буонарроти:</strong> Скульптор (<em>Давид</em>, <em>Пьета</em>), художник (<em>Сикстинская капелла</em>) и архитектор.</span></li>
+            <li><span class="lang-it"><strong>Raffaello Sanzio:</strong> Noto per l'armonia delle forme (<em>La Scuola di Atene</em> in Vaticano) e le sue Madonne.</span><span class="lang-ru"><strong>Рафаэль Санти:</strong> Известен гармонией форм (<em>Афинская школа</em> в Ватикане) и своими Мадоннами.</span></li>
+            <li><span class="lang-it"><strong>Sandro Botticelli:</strong> L'artista della bellezza ideale (<em>La Nascita di Venere</em> e <em>La Primavera</em> agli Uffizi).</span><span class="lang-ru"><strong>Сандро Боттичелли:</strong> Художник идеальной красоты (<em>Рождение Венеры</em> и <em>Весна</em> в Уффици).</span></li>
+        </ul>
+
+        <h3><span class="lang-it">Il Barocco</span><span class="lang-ru">Барокко</span></h3>
+        <div class="image-grid">
+            <div class="image-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/1/10/Caravaggio_-_La_vocazione_di_San_Matteo.jpg" alt="Caravaggio" loading="lazy">
+                <p><span class="lang-it">Caravaggio</span><span class="lang-ru">Караваджо</span></p>
+                <div class="caption"><span class="lang-it">Vocazione di San Matteo</span><span class="lang-ru">Призвание апостола Матфея</span></div>
+            </div>
+            <div class="image-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/7/7f/30-_Gian_Lorenzo_Bernini%2C_Apollo_e_Dafne%2C_1622-25_-FG30.jpg" alt="Bernini" loading="lazy">
+                <p><span class="lang-it">Gian Lorenzo Bernini</span><span class="lang-ru">Джан Лоренцо Бернини</span></p>
+                <div class="caption"><span class="lang-it">Apollo e Dafne</span><span class="lang-ru">Аполлон и Дафна</span></div>
+            </div>
+        </div>
+        <ul>
+            <li><span class="lang-it"><strong>Caravaggio (Michelangelo Merisi):</strong> Maestro del "chiaroscuro" e dei forti contrasti tra luce e ombra (<em>Vocazione di San Matteo</em>, <em>Canestra di frutta</em>).</span><span class="lang-ru"><strong>Караваджо (Микеланджело Меризи):</strong> Мастер «кьяроскуро» и сильных контрастов света и тени (<em>Призвание апостола Матфея</em>, <em>Корзина с фруктами</em>).</span></li>
+            <li><span class="lang-it"><strong>Gian Lorenzo Bernini:</strong> Genio del barocco romano, scultore (<em>Il Ratto di Proserpina</em>, <em>Apollo e Dafne</em>) e architetto (Colonnato di San Pietro).</span><span class="lang-ru"><strong>Джан Лоренцо Бернини:</strong> Гений римского барокко, скульптор (<em>Похищение Прозерпины</em>, <em>Аполлон и Дафна</em>) и архитектор (Колоннада Собора Святого Петра).</span></li>
+        </ul>
+
+        <h3><span class="lang-it">Il Settecento e l'Ottocento</span><span class="lang-ru"> (XVIII-XIX вв.)</span></h3>
+        <div class="image-grid">
+            <div class="image-card">
+                <img src="https://dasart.ru/userdata/image/JZ/jo/JZjo1z60sAaTIjam.webp" alt="Canaletto" loading="lazy">
+                <p><span class="lang-it">Canaletto</span><span class="lang-ru">Каналетто</span></p>
+                <div class="caption"><span class="lang-it">Vedute di Venezia</span><span class="lang-ru">Виды Венеции</span></div>
+            </div>
+            <div class="image-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/6/6a/Giovanni_Fattori_027.jpg" alt="Macchiaioli" loading="lazy">
+                <p><span class="lang-it">Giovanni Fattori</span><span class="lang-ru">Джованни Фаттори</span></p>
+                <div class="caption"><span class="lang-it">La rotonda di Palmieri</span><span class="lang-ru">Ротонда Пальмьери</span></div>
+            </div>
+        </div>
+        <ul>
+            <li><span class="lang-it"><strong>Canaletto (Giovanni Antonio Canal):</strong> Famoso per le sue "vedute" di Venezia, dettagliate come fotografie (<em>Piazza San Marco</em>).</span><span class="lang-ru"><strong>Каналетто (Джованни Антонио Каналь):</strong> Знаменит своими «ведутами» Венеции, детальными, как фотографии (<em>Площадь Святого Марка</em>).</span></li>
+            <li><span class="lang-it"><strong>I Macchiaioli:</strong> Movimento toscano che cercava di catturare la realtà attraverso "macchie" di colore e luce. Esponenti: <strong>Giovanni Fattori</strong>, <strong>Silvestro Lega</strong>.</span><span class="lang-ru"><strong>Маккьяйоли:</strong> Тосканское движение, стремившееся передавать реальность через «пятна» цвета и света. Представители: <strong>Джованни Фаттори</strong>, <strong>Сильвестро Лега</strong>.</span></li>
+        </ul>
+
+        <h3><span class="lang-it">Il Novecento (Le Avanguardie)</span><span class="lang-ru">Новеченто (Авангард)</span></h3>
+        <div class="image-grid">
+            <div class="image-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/c/cf/Portr%C3%A4t_der_Jeanne_H%C3%A9buterne%2C_Amedeo_Modigliani.jpg" alt="Modigliani" loading="lazy">
+                <p><span class="lang-it">Amedeo Modigliani</span><span class="lang-ru">Амедео Модильяни</span></p>
+                <div class="caption"><span class="lang-it">Ritratto di Jeanne Hébuterne</span><span class="lang-ru">Портрет Жанны Эбютерн</span></div>
+            </div>
+            <div class="image-card">
+                <img src="https://d7hftxdivxxvm.cloudfront.net/?height=800&quality=80&resize_to=fit&src=https%3A%2F%2Fd32dm0rphc51dk.cloudfront.net%2F9L9gvW-QZhI2i6dGSBk8Qw%2Fmain.jpg&width=548" alt="De Chirico" loading="lazy">
+                <p><span class="lang-it">Giorgio de Chirico</span><span class="lang-ru">Джорджо де Кирико</span></p>
+                <div class="caption"><span class="lang-it">Le muse inquietanti</span><span class="lang-ru">Ностальгия по бесконечному</span></div>
+            </div>
+            <div class="image-card">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b4/The_City_Rises_by_Umberto_Boccioni_1910.jpg/330px-The_City_Rises_by_Umberto_Boccioni_1910.jpg" alt="Boccioni" loading="lazy">
+                <p><span class="lang-it">Umberto Boccioni</span><span class="lang-ru">Умберто Боччони</span></p>
+                <div class="caption"><span class="lang-it">La città che sale</span><span class="lang-ru">Город встает</span></div>
+            </div>
+        </div>
+        <ul>
+            <li><span class="lang-it"><strong>Amedeo Modigliani:</strong> Celebre per i ritratti dai colli lunghi, i volti stilizzati e le forme allungate.</span><span class="lang-ru"><strong>Амедео Модильяни:</strong> Знаменит портретами с длинными шеями, стилизованными лицами и удлиненными формами.</span></li>
+            <li><span class="lang-it"><strong>Giorgio de Chirico:</strong> Fondatore della <em>Pittura Metafisica</em>, caratterizzata da spazi urbani vuoti, statue e prospettive oniriche.</span><span class="lang-ru"><strong>Джорджо де Кирико:</strong> Основатель <em>Метафизической живописи</em>, характеризующейся пустыми городскими пространствами, статуями и сюрреалистическими перспективами.</span></li>
+            <li><span class="lang-it"><strong>Umberto Boccioni:</strong> Protagonista del <em>Futurismo</em>, che esaltava la velocità, il movimento e la modernità (<em>Forme uniche della continuità nello spazio</em>).</span><span class="lang-ru"><strong>Умберто Боччони:</strong> Главный представитель <em>Футуризма</em>, воспевавшего скорость, движение и современность (<em>Уникальные формы непрерывности в пространстве</em>).</span></li>
+        </ul>
+
+        <h3><span class="lang-it">Teatri e Musica</span><span class="lang-ru">Театры и музыка</span></h3>
+        <div class="image-grid">
+            <div class="image-card"><img src="https://www.belcanto.ru/media/images/uploaded/scala04.jpg" alt="La Scala" loading="lazy"><p><span class="lang-it">La Scala</span><span class="lang-ru">Ла Скала</span></p><div class="caption"><span class="lang-it">Milano</span><span class="lang-ru">Милан</span></div></div>
+            <div class="image-card"><img src="https://www.belcanto.ru/media/images/place/San_Carlos.jpeg" alt="San Carlo" loading="lazy"><p><span class="lang-it">San Carlo</span><span class="lang-ru">Сан-Карло</span></p><div class="caption"><span class="lang-it">Napoli</span><span class="lang-ru">Неаполь</span></div></div>
+            <div class="image-card"><img src="https://www.belcanto.ru/media/images/uploaded/fenice02.jpg" alt="La Fenice" loading="lazy"><p><span class="lang-it">Fenice</span><span class="lang-ru">Фениче</span></p><div class="caption"><span class="lang-it">Venezia</span><span class="lang-ru">Венеция</span></div></div>
+        </div>
+        <ul>
+            <li><span class="lang-it"><strong>Teatro alla Scala (Milano):</strong> Il più famoso al mondo (1778, Salieri, ricostruito 1946, Toscanini). Stendhal: "il primo teatro al mondo".</span><span class="lang-ru"><strong>Театр Ла Скала (Милан):</strong> Самый знаменитый в мире (1778, Сальери, восстановлен в 1946, Тосканини). Стендаль: «первый театр мира».</span></li>
+            <li><span class="lang-it"><strong>Arena di Verona:</strong> Anfiteatro romano, festival lirico dal 1913, celebre per Aida.</span><span class="lang-ru"><strong>Арена ди Верона:</strong> Римский амфитеатр, оперный фестиваль с 1913 года, знаменита «Аидой».</span></li>
+            <li><span class="lang-it"><strong>Teatro San Carlo (Napoli):</strong> 1737, il più antico teatro d'opera d'Europa.</span><span class="lang-ru"><strong>Театр Сан-Карло (Неаполь):</strong> 1737 год, старейший оперный театр Европы.</span></li>
+            <li><span class="lang-it"><strong>Teatro La Fenice (Venezia):</strong> Risorto dalle ceneri.</span><span class="lang-ru"><strong>Театр Ла Фениче (Венеция):</strong> Восставший из пепла.</span></li>
+            <li><span class="lang-it"><strong>Teatro Massimo (Palermo):</strong> Il più grande d'Italia.</span><span class="lang-ru"><strong>Театр Массимо (Палермо):</strong> Самый большой в Италии.</span></li>
+        </ul>
+        <p><span class="lang-it"><strong>Compositori:</strong> Verdi (Aida, Traviata, Rigoletto, Nabucco), Puccini (Bohème, Tosca, Butterfly, Turandot), Rossini (Barbiere, Guglielmo Tell, Cenerentola), Bellini (Norma), Donizetti (Elisir, Lucia).</span><span class="lang-ru"><strong>Композиторы:</strong> Верди (Аида, Травиата, Риголетто, Набукко), Пуччини (Богема, Тоска, Мадам Баттерфляй, Турандот), Россини (Севильский цирюльник, Вильгельм Телль, Золушка), Беллини (Норма), Доницетти (Любовный напиток, Лючия ди Ламмермур).</span></p>
+        <p><span class="lang-it"><strong>Interpreti:</strong> Tenori Caruso, Del Monaco, Pavarotti; direttori Toscanini, Muti.</span><span class="lang-ru"><strong>Исполнители:</strong> Теноры Карузо, Дель Монако, Паваротти; дирижеры Тосканини, Мути.</span></p>
+
+                <h3><span class="lang-it">Cinema Italiano</span><span class="lang-ru">Итальянское кино</span></h3>
+        <p><span class="lang-it"><strong>1) I Grandi Registi (I Maestri):</strong></span><span class="lang-ru"><strong>1) Великие режиссеры (Мастера):</strong></span></p>
+        
+        <!-- Fellini -->
+        <div class="cinema-card">
+            <div class="cinema-flex">
+                <div class="regista-box">
+                    <img src="https://cdn-storage-media.tass.ru/resize/688x456/tass_media/2025/01/20/k/1737367408439814_kBw4NdqG.jpg" alt="Federico Fellini">
+                    <p><span class="lang-it">Federico Fellini</span><span class="lang-ru">Федерико Феллини</span></p>
+                </div>
+                <div class="film-box">
+                    <img src="https://limelightmovieart.com/wp-content/uploads/2025/05/La-Dolce-Vita-US-Lobby-Card-6-11-ins-x-14-ins-R1966-1960-C2-scaled.jpg" alt="La dolce vita">
+                    <p><em><span class="lang-it">La dolce vita</span><span class="lang-ru">Сладкая жизнь</span></em></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- De Sica -->
+        <div class="cinema-card">
+            <div class="cinema-flex">
+                <div class="regista-box">
+                    <img src="https://rus.team/images/article/6907/2017-11-12-860_18185-1_215488.webp" alt="Vittorio De Sica">
+                    <p><span class="lang-it">Vittorio De Sica</span><span class="lang-ru">Витторио Де Сика</span></p>
+                </div>
+                <div class="film-box">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6c/Ladri_di_biciclette_%28film%29.jpg" alt="Ladri di biciclette">
+                    <p><em><span class="lang-it">Ladri di biciclette</span><span class="lang-ru">Похитители велосипедов</span></em></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Leone -->
+        <div class="cinema-card">
+            <div class="cinema-flex">
+                <div class="regista-box">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSbwhENlBoeWATMOnQsXbeqnVmFq31duzkDBrPPU_PBrPr778KNr5M5AdvUSaMHR1xVtbuqsSd4N1hn45SB6etYhn6bMYqDmHNC9K-c6Dc&s=10" alt="Sergio Leone">
+                    <p><span class="lang-it">Sergio Leone</span><span class="lang-ru">Серджио Леоне</span></p>
+                </div>
+                <div class="film-box">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGe4a0GS4O-R3GVFLKkzXU1zq_QtMr4n-VhQ&s" alt="Il buono, il brutto, il cattivo">
+                    <p><em><span class="lang-it">Il buono, il brutto, il cattivo</span><span class="lang-ru">Хороший, плохой, злой</span></em></p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Benigni -->
+        <div class="cinema-card">
+            <div class="cinema-flex">
+                <div class="regista-box">
+                    <img src="https://www.film.ru/sites/default/files/people/roberto-benigni.jpg" alt="Roberto Benigni">
+                    <p><span class="lang-it">Roberto Benigni</span><span class="lang-ru">Роберто Бениньи</span></p>
+                </div>
+                <div class="film-box">
+                    <img src="https://upload.wikimedia.org/wikipedia/ru/1/1d/%D0%96%D0%B8%D0%B7%D0%BD%D1%8C_%D0%BF%D1%80%D0%B5%D0%BA%D1%80%D0%B0%D1%81%D0%BD%D0%B0_%28%D0%BF%D0%BE%D1%81%D1%82%D0%B5%D1%80%29.jpg" alt="La vita è bella">
+                    <p><em><span class="lang-it">La vita è bella</span><span class="lang-ru">Жизнь прекрасна</span></em></p>
+                </div>
+            </div>
+        </div>
+        
+        <p>
+            <span class="lang-it"><strong>2) Attori e Attrici Iconici:</strong> Sophia Loren (Oscar per La ciociara), Marcello Mastroianni, Anna Magnani.</span>
+            <span class="lang-ru"><strong>2) Культовые актеры и актрисы:</strong> Софи Лорен (Оскар за «Чочару»), Марчелло Мастроянни, Анна Маньяни.</span>
+        </p>
+        
+        <p>
+            <span class="lang-it"><strong>3) Luoghi e Festival:</strong> Cinecittà (Roma, Hollywood sul Tevere), Mostra del Cinema di Venezia (1932, il più antico).</span>
+            <span class="lang-ru"><strong>3) Места и фестивали:</strong> Чинечитта (Рим, Голливуд на Тибре), Венецианский кинофестиваль (1932, старейший).</span>
+        </p>
+        
+        <p>
+            <span class="lang-it"><strong>Curiosità:</strong> I promessi sposi e Il Gattopardo hanno avuto adattamenti leggendari.</span>
+            <span class="lang-ru"><strong>Интересный факт:</strong> «Обрученные» и «Леопард» получили легендарные экранизации.</span>
+        </p>
+
+        <h3><span class="lang-it">Scienza e Tecnologia</span><span class="lang-ru">Наука и технология</span></h3>
+        <p><span class="lang-it"><strong>1. I Pionieri del Metodo Scientifico:</strong></span><span class="lang-ru"><strong>1. Пионеры научного метода:</strong></span></p>
+        <ul>
+            <li><span class="lang-it"><strong>Galileo Galilei:</strong> Padre della scienza moderna, cannocchiale, teoria eliocentrica, metodo sperimentale.</span><span class="lang-ru"><strong>Галилео Галилей:</strong> Отец современной науки, телескоп, гелиоцентрическая теория, экспериментальный метод.</span></li>
+            <li><span class="lang-it"><strong>Leonardo da Vinci:</strong> Studi di anatomia, macchine volanti, paracadute, elicottero.</span><span class="lang-ru"><strong>Леонардо да Винчи:</strong> Исследования анатомии, летательные аппараты, парашют, вертолет.</span></li>
+        </ul>
+        <p><span class="lang-it"><strong>2. Fisica ed Elettricità:</strong></span><span class="lang-ru"><strong>2. Физика и электричество:</strong></span></p>
+        <ul>
+            <li><span class="lang-it"><strong>Alessandro Volta:</strong> Pila elettrica (1800), unità Volt.</span><span class="lang-ru"><strong>Алессандро Вольта:</strong> Электрическая батарея (1800), единица измерения Вольт.</span></li>
+            <li><span class="lang-it"><strong>Guglielmo Marconi:</strong> Telegrafo senza fili, radio, Nobel 1909.</span><span class="lang-ru"><strong>Гульельмо Маркони:</strong> Беспроволочный телеграф, радио, Нобелевская премия 1909.</span></li>
+            <li><span class="lang-it"><strong>Enrico Fermi:</strong> Fisica nucleare, primo reattore, Nobel 1938.</span><span class="lang-ru"><strong>Энрико Ферми:</strong> Ядерная физика, первый ядерный реактор, Нобелевская премия 1938.</span></li>
+        </ul>
+        <p><span class="lang-it"><strong>3. Medicina e Biologia:</strong></span><span class="lang-ru"><strong>3. Медицина и биология:</strong></span></p>
+        <ul>
+            <li><span class="lang-it"><strong>Camillo Golgi:</strong> Apparato di Golgi, Nobel 1906 (primo italiano).</span><span class="lang-ru"><strong>Камилло Гольджи:</strong> Аппарат Гольджи, Нобелевская премия 1906 (первый итальянец).</span></li>
+            <li><span class="lang-it"><strong>Rita Levi-Montalcini:</strong> Fattore NGF, Nobel 1986.</span><span class="lang-ru"><strong>Рита Леви-Монтальчини:</strong> Фактор роста нервов (NGF), Нобелевская премия 1986.</span></li>
+        </ul>
+        <p><span class="lang-it"><strong>4. Informatica e Chimica:</strong></span><span class="lang-ru"><strong>4. Информатика и химия:</strong></span></p>
+        <ul>
+            <li><span class="lang-it"><strong>Federico Faggin:</strong> Primo microprocessore Intel 4004.</span><span class="lang-ru"><strong>Федерико Фаджин:</strong> Первый микропроцессор Intel 4004.</span></li>
+            <li><span class="lang-it"><strong>Giulio Natta:</strong> Polipropilene isotattico (Moplen), Nobel Chimica 1963.</span><span class="lang-ru"><strong>Джулио Натта:</strong> Изотактический полипропилен (Моплен), Нобелевская премия по химии 1963.</span></li>
+        </ul>
+        <p><span class="lang-it"><strong>Sintesi invenzioni:</strong> Meucci (telefono), Torricelli (barometro), Sobrero (nitroglicerina).</span><span class="lang-ru"><strong>Краткий список изобретений:</strong> Меуччи (телефон), Торричелли (барометр), Собреро (нитроглицерин).</span></p>
+
+        <h3><span class="lang-it">Sport – Calcio</span><span class="lang-ru">Спорт – Футбол</span></h3>
+        <p><span class="lang-it"><strong>Le Grandi Squadre </strong></span><span class="lang-ru"><strong>Команды </strong></span></p>
+        <div class="image-grid">
+            <div class="image-card"><img src="https://play-lh.googleusercontent.com/wwzO0-9muz3ewwMQOKMbigTe84w0LosX4kq-j7uZrBedSfyL8KZmto41hTGrrvC3jGU=w526-h296-rw" alt="Juventus" loading="lazy"><p><span class="lang-it">Juventus</span><span class="lang-ru">Ювентус</span></p><div class="caption"><span class="lang-it">Bianconeri</span><span class="lang-ru">Бело-чёрные</span></div></div><div class="image-card"><img src="https://cdni.rt.com/russian/images/2021.03/article/6062df17ae5ac9676a6b3529.png" alt="Inter" loading="lazy"><p><span class="lang-it">Inter</span><span class="lang-ru">Интер</span></p><div class="caption"><span class="lang-it">Nerazzurri</span><span class="lang-ru">Чёрно-голубые</span></div></div>
+            <div class="image-card"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTMMpiMd8OifzQDFTnDSMmG8DQnEXZTa2z16A&s" alt="Milan" loading="lazy"><p><span class="lang-it">Milan</span><span class="lang-ru">Милан</span></p><div class="caption"><span class="lang-it">Rossoneri</span><span class="lang-ru">Красно-чёрные</span></div></div>
+            <div class="image-card"><img src="https://blog.scuolaleonardo.com/wp-content/uploads/2021/07/maglia-azzurra-italia-620x420.jpeg" alt="Nazionale" loading="lazy"><p><span class="lang-it">Nazionale</span><span class="lang-ru">Сборная</span></p><div class="caption"><span class="lang-it">4 Mondiali</span><span class="lang-ru">4 Чемпионата мира</span></div></div>
+        </div>
+               <table>
+            <tr>
+                <th><span class="lang-it">Città</span><span class="lang-ru">Город</span></th>
+                <th><span class="lang-it">Squadra</span><span class="lang-ru">Команда</span></th>
+                <th><span class="lang-it">Colori</span><span class="lang-ru">Цвета</span></th>
+                <th><span class="lang-it">Soprannome</span><span class="lang-ru">Прозвище</span></th>
+            </tr>
+            <tr>
+                <td><span class="lang-it">Torino</span><span class="lang-ru">Турин</span></td>
+                <td><span class="lang-it">Juventus</span><span class="lang-ru">Ювентус</span></td>
+                <td><span class="lang-it">Bianco/Nero</span><span class="lang-ru">Белый/Черный</span></td>
+                <td><span class="lang-it">Bianconeri, Vecchia Signora</span><span class="lang-ru">Бьянконери, Старая Синьора</span></td>
+            </tr>
+            <tr>
+                <td><span class="lang-it">Torino</span><span class="lang-ru">Турин</span></td>
+                <td><span class="lang-it">Torino</span><span class="lang-ru">Торино</span></td>
+                <td><span class="lang-it">Granata</span><span class="lang-ru">Гранатовый</span></td>
+                <td><span class="lang-it">Granata, Toro</span><span class="lang-ru">Гранатовые, Бык</span></td>
+            </tr>
+            <tr>
+                <td><span class="lang-it">Milano</span><span class="lang-ru">Милан</span></td>
+                <td><span class="lang-it">Inter</span><span class="lang-ru">Интер</span></td>
+                <td><span class="lang-it">Nero/Azzurro</span><span class="lang-ru">Черный/Голубой</span></td>
+                <td><span class="lang-it">Nerazzurri, Biscione</span><span class="lang-ru">Нерадзурри, Змея</span></td>
+            </tr>
+            <tr>
+                <td><span class="lang-it">Milano</span><span class="lang-ru">Милан</span></td>
+                <td><span class="lang-it">Milan</span><span class="lang-ru">Милан</span></td>
+                <td><span class="lang-it">Rosso/Nero</span><span class="lang-ru">Красный/Черный</span></td>
+                <td><span class="lang-it">Rossoneri, Diavolo</span><span class="lang-ru">Россонери, Дьявол</span></td>
+            </tr>
+            <tr>
+                <td><span class="lang-it">Roma</span><span class="lang-ru">Рим</span></td>
+                <td><span class="lang-it">Roma</span><span class="lang-ru">Рома</span></td>
+                <td><span class="lang-it">Giallo/Rosso</span><span class="lang-ru">Желтый/Красный</span></td>
+                <td><span class="lang-it">Giallorossi, Lupa</span><span class="lang-ru">Джаллоросси, Волчица</span></td>
+            </tr>
+            <tr>
+                <td><span class="lang-it">Roma</span><span class="lang-ru">Рим</span></td>
+                <td><span class="lang-it">Lazio</span><span class="lang-ru">Лацио</span></td>
+                <td><span class="lang-it">Bianco/Celeste</span><span class="lang-ru">Белый/Небесно-голубой</span></td>
+                <td><span class="lang-it">Biancocelesti, Aquile</span><span class="lang-ru">Бьянкочелести, Орлы</span></td>
+            </tr>
+            <tr>
+                <td><span class="lang-it">Napoli</span><span class="lang-ru">Неаполь</span></td>
+                <td><span class="lang-it">Napoli</span><span class="lang-ru">Наполи</span></td>
+                <td><span class="lang-it">Azzurro</span><span class="lang-ru">Голубой</span></td>
+                <td><span class="lang-it">Azzurri, Partenopei</span><span class="lang-ru">Адзурри, Партенопейцы</span></td>
+            </tr>
+            <tr>
+                <td><span class="lang-it">Firenze</span><span class="lang-ru">Флоренция</span></td>
+                <td><span class="lang-it">Fiorentina</span><span class="lang-ru">Фиорентина</span></td>
+                <td><span class="lang-it">Viola</span><span class="lang-ru">Фиолетовый</span></td>
+                <td><span class="lang-it">Viola, Gigliati</span><span class="lang-ru">Виола, Лилии</span></td>
+            </tr>
+            <tr>
+                <td><span class="lang-it">Genova</span><span class="lang-ru">Генуя</span></td>
+                <td><span class="lang-it">Genoa</span><span class="lang-ru">Дженоа</span></td>
+                <td><span class="lang-it">Rosso/Blu</span><span class="lang-ru">Красный/Синий</span></td>
+                <td><span class="lang-it">Rossoblù, Grifone</span><span class="lang-ru">Россоблу, Грифон</span></td>
+            </tr>
+            <tr>
+                <td><span class="lang-it">Genova</span><span class="lang-ru">Генуя</span></td>
+                <td><span class="lang-it">Sampdoria</span><span class="lang-ru">Сампдория</span></td>
+                <td><span class="lang-it">Blu/B/R/N</span><span class="lang-ru">Синий/Белый/Красный/Черный</span></td>
+                <td><span class="lang-it">Blucerchiati</span><span class="lang-ru">Блючеркьяти (Сине-кольчатые)</span></td>
+            </tr>
+        </table>
+        
+        <p>
+            <span class="lang-it"><strong>Altre squadre:</strong> Atalanta (Bergamo, Dea), Bologna (Rossoblù), Cagliari (Rossoblù), Palermo (Rosanero), Verona (Hellas, Gialloblù), Udinese (Bianconeri).</span>
+            <span class="lang-ru"><strong>Другие команды:</strong> Аталанта (Бергамо, Деа), Болонья (Россоблу), Кальяри (Россоблу), Палермо (Розанеро), Верона (Хеллас, Джаллоблу), Удинезе (Бьянконери).</span>
+        </p>
+        
+        <p>
+            <span class="lang-it"><strong>Nazionale:</strong> "Gli Azzurri" (colore Savoia), 4 Mondiali (1934, 1938, 1982, 2006), 2 Europei (1968, 2020).</span>
+            <span class="lang-ru"><strong>Сборная:</strong> «Адзурри» (цвет Савойской династии), 4 победы на Чемпионатах мира (1934, 1938, 1982, 2006), 2 победы на Чемпионатах Европы (1968, 2020).</span>
+        </p>
+    </section>
+</div>
+<script>
+    function showSection(id) {
+        const sections = document.querySelectorAll('section');
+        sections.forEach(s => s.classList.remove('active'));
+        document.getElementById(id).classList.add('active');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        const menu = document.getElementById('mobileMenu');
+        if (menu) menu.style.display = 'none';
+    }
+
+    function toggleMenu() {
+        const menu = document.getElementById('mobileMenu');
+        if (menu) {
+            menu.style.display = menu.style.display === 'flex' ? 'none' : 'flex';
+        }
+    }
+
+    document.addEventListener('click', function(event) {
+        const menu = document.getElementById('mobileMenu');
+        const toggle = document.querySelector('.menu-toggle');
+        if (menu && toggle && !toggle.contains(event.target) && !menu.contains(event.target)) {
+            menu.style.display = 'none';
+        }
+    });
+
+    // ПЕРЕКЛЮЧЕНИЕ ЯЗЫКА ПО КНОПКЕ
+    const translateBtn = document.getElementById('translateToggle');
+    translateBtn.addEventListener('click', function() {
+        document.body.classList.toggle('ru');
+        // меняем текст на кнопке
+        const label = document.getElementById('langLabel');
+        if (document.body.classList.contains('ru')) {
+            label.innerText = 'РУС / ITA';
+        } else {
+            label.innerText = 'ITA / РУС';
+        }
+    });
+</script>
+<footer style="margin-top: 50px; padding: 20px; font-size: 12px; color: gray;">
+    <hr>
+    <p><strong>Crediti fotografici:</strong></p>
+    <ul>
+        <li>Wikimedia Commons (Public Domain)</li>
+         <li> Фотографии взяты из Wikimedia Commons (Публичная доступность)</li>
+
+    </ul>
+</footer>
+
+</body>
+</html>
